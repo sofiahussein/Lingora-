@@ -65,7 +65,27 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 </div><div id="coming" class="card" style="display:none"><h2>Kursen byggs ut</h2><p>Dialekten finns i Lingoras dialektbibliotek. Lektionerna kvalitetssäkras och läggs till stegvis. Kuwaitiska är den första kompletta kursen.</p></div>
 </section>
 <section id="translate" class="tab"><div class="eyebrow">Översätt</div><h1>Översätt naturligt</h1><div class="card"><p>Översättningsfunktionen är inte ansluten ännu.</p><p class="muted">Målet är att översätta hela meningens betydelse och sammanhang – inte ord för ord.</p></div></section>
-<section id="pronounce" class="tab"><div class="eyebrow">Uttal</div><h1>Träna uttal</h1><div class="card"><p>Ljudövningar är under uppbyggnad.</p><p class="muted">Vi kommer att använda inspelat tal och kvalitetssäkring av personer som talar respektive dialekt. Inget automatiskt uppläst låtsasljud visas här.</p></div></section>
+<section id="pronounce" class="tab">
+<div class="eyebrow">Uttal</div><h1>Träna ditt uttal</h1>
+<div class="card hero"><h2>Lyssna på dig själv</h2><p>Välj en kuwaitisk fras, säg den högt och spela upp din egen inspelning. Jämför med uttalstipsen och försök igen.</p><span class="pill">Mikrofonövning</span><span class="pill">Ingen arabisk skrift</span></div>
+<div class="card"><div class="eyebrow">Övning 1 · Hälsningar</div><label for="pronPhrase"><strong>Välj fras</strong></label>
+<select id="pronPhrase" onchange="selectPronPhrase()">
+<option value="0">Shlonak? – Hur mår du? (till en man)</option>
+<option value="1">Shlonich? – Hur mår du? (till en kvinna)</option>
+<option value="2">Hala wallah – Hej, vad roligt att se dig!</option>
+<option value="3">Wain rayeh? – Vart ska du? (till en man)</option>
+<option value="4">Ma'a as-salama – Hej då / gå i frid</option>
+</select>
+<div class="phrase" id="pronTarget">Shlonak?</div><p id="pronMeaning">Hur mår du? (till en man)</p>
+<div class="lesson-note" id="pronTip">Uttalstips: Dela upp det lugnt: shlo-nak. Låt sista k-ljudet höras tydligt.</div>
+<button class="primary" id="recordBtn" onclick="toggleRecording()">● Spela in min röst</button>
+<button class="ghost" id="playBtn" onclick="playRecording()" disabled>▶ Spela upp min inspelning</button>
+<button class="ghost" onclick="clearRecording()">Ta bort inspelningen</button>
+<div class="feedback" id="recordStatus" aria-live="polite">Tryck på spela in och tillåt mikrofonen när Safari frågar.</div>
+<p class="small">Inspelningen stannar på din enhet och skickas inte till någon server. Lingora bedömer inte automatiskt uttalet ännu.</p>
+</div>
+<div class="card"><h2>Så tränar du</h2><ol><li>Läs frasen och uttalstipset.</li><li>Spela in dig själv när du säger frasen två gånger.</li><li>Lyssna och jämför med stavningen och tipset.</li><li>Försök igen lite långsammare och sedan i normal samtalstakt.</li></ol></div>
+</section>
 <section id="profile" class="tab"><div class="eyebrow">Din profil</div><h1>Min utveckling</h1><div class="card"><h2>Fraser du har övat</h2><div id="profileCount">0 fraser</div><p class="muted">Dina markeringar sparas på den här enheten i webbläsaren.</p><button class="ghost" onclick="resetProgress()">Nollställ övningar</button></div><div class="card"><p>Gränssnittsspråk: svenska<br>Studiespråk: arabiska<br>Arabisk skrift: används inte i undervisningen</p></div></section>
 </main>
 <nav><button class="active" data-tab="home" onclick="showTab('home')">⌂<br>Hem</button><button data-tab="learn" onclick="showTab('learn')">✦<br>Lär dig</button><button data-tab="translate" onclick="showTab('translate')">⇄<br>Översätt</button><button data-tab="pronounce" onclick="showTab('pronounce')">◖))<br>Uttal</button><button data-tab="profile" onclick="showTab('profile')">○<br>Profil</button></nav>
@@ -439,7 +459,34 @@ function answer(btn,ok){document.querySelectorAll("#options button").forEach(b=>
 function nextQuiz(){quiz()}
 function resetProgress(){if(confirm("Vill du nollställa dina övningar?")){done=[];localStorage.setItem("lingoraDone","[]");render()}}
 function showTab(id){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));window.scrollTo(0,0)}
+
+
+const pronPhrases=[
+ {text:"Shlonak?",meaning:"Hur mår du? (till en man)",tip:"Dela upp det lugnt: shlo-nak. Låt sista k-ljudet höras tydligt."},
+ {text:"Shlonich?",meaning:"Hur mår du? (till en kvinna)",tip:"Prova shlo-nich. Slutet -ich återger ett vanligt kuwaitiskt uttal riktat till en kvinna."},
+ {text:"Hala wallah",meaning:"Hej, vad roligt att se dig!",tip:"Säg ha-la wa-llah med mjukt flyt. Betona gärna den andra delen lätt i en varm hälsning."},
+ {text:"Wain rayeh?",meaning:"Vart ska du? (till en man)",tip:"Wain låter ungefär wain. Dela rayeh i ra-yeh och håll frågan naturligt samtalstonad."},
+ {text:"Ma'a as-salama",meaning:"Hej då / gå i frid",tip:"Ta det i tre delar: ma-a / as-sa-la-ma. Låt orden flyta ihop utan att skynda."}
+];
+let mediaRecorder=null,recordedChunks=[],recordedUrl=null,recordingStream=null;
+function selectPronPhrase(){const x=pronPhrases[Number(document.getElementById("pronPhrase").value)];document.getElementById("pronTarget").textContent=x.text;document.getElementById("pronMeaning").textContent=x.meaning;document.getElementById("pronTip").textContent="Uttalstips: "+x.tip;clearRecording();}
+async function toggleRecording(){
+ const btn=document.getElementById("recordBtn"),status=document.getElementById("recordStatus");
+ if(mediaRecorder&&mediaRecorder.state==="recording"){mediaRecorder.stop();btn.textContent="● Spela in min röst";return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){status.textContent="Den här webbläsaren stöder inte mikrofoninspelning här. Prova senaste Safari eller använd övningen genom att säga frasen högt utan inspelning.";return;}
+ try{
+  recordingStream=await navigator.mediaDevices.getUserMedia({audio:true});recordedChunks=[];
+  let options={};if(MediaRecorder.isTypeSupported("audio/mp4"))options.mimeType="audio/mp4";else if(MediaRecorder.isTypeSupported("audio/webm"))options.mimeType="audio/webm";
+  mediaRecorder=new MediaRecorder(recordingStream,options);
+  mediaRecorder.ondataavailable=e=>{if(e.data&&e.data.size)recordedChunks.push(e.data);};
+  mediaRecorder.onstop=()=>{const blob=new Blob(recordedChunks,{type:mediaRecorder.mimeType||"audio/mp4"});if(recordedUrl)URL.revokeObjectURL(recordedUrl);recordedUrl=URL.createObjectURL(blob);document.getElementById("playBtn").disabled=false;status.textContent="Inspelningen är klar. Spela upp den och lyssna på ditt uttal.";recordingStream.getTracks().forEach(t=>t.stop());};
+  mediaRecorder.start();btn.textContent="■ Stoppa inspelning";status.textContent="Spelar in… Säg frasen två gånger i lugn takt.";
+ }catch(e){status.textContent="Mikrofonen kunde inte startas. Kontrollera Safaris mikrofontillstånd och försök igen.";}
+}
+function playRecording(){if(!recordedUrl)return;const a=new Audio(recordedUrl);a.play().catch(()=>document.getElementById("recordStatus").textContent="Kunde inte spela upp inspelningen. Försök spela in igen.");}
+function clearRecording(){if(mediaRecorder&&mediaRecorder.state==="recording")mediaRecorder.stop();if(recordedUrl)URL.revokeObjectURL(recordedUrl);recordedUrl=null;recordedChunks=[];document.getElementById("playBtn").disabled=true;document.getElementById("recordStatus").textContent="Inspelningen är borttagen. Du kan spela in en ny.";document.getElementById("recordBtn").textContent="● Spela in min röst";}
+
 render();
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=5").catch(() => {})); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=7").catch(() => {})); }
 </script>
 </body></html>
