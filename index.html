@@ -33,6 +33,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 .comprehension-q{margin:14px 0;padding-top:10px;border-top:1px solid var(--line)}
 .comprehension-q button{display:block;width:100%;text-align:left;margin:7px 0;background:#493456}
 .comprehension-feedback{color:var(--gold);font-size:13px;min-height:20px}
+.translate-result-main{font:24px Georgia,serif;color:var(--gold);line-height:1.35;margin:8px 0}.translate-meta{font-size:12px;color:var(--muted);margin-bottom:8px}.quickphrase{display:block;width:100%;text-align:left;margin:7px 0;background:#493456}.translate-actions{display:flex;gap:8px;flex-wrap:wrap}.translate-actions button{flex:1}
 </style>
 </head>
 <body>
@@ -64,7 +65,21 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 <div class="card"><div class="eyebrow">Öva förståelse</div><h2>Vad betyder frasen?</h2><div class="phrase" id="quizPhrase">Shlonak?</div><div id="options"></div><div class="feedback" id="feedback"></div><button class="ghost" onclick="nextQuiz()">Nästa fråga</button></div>
 </div><div id="coming" class="card" style="display:none"><h2>Kursen byggs ut</h2><p>Dialekten finns i Lingoras dialektbibliotek. Lektionerna kvalitetssäkras och läggs till stegvis. Kuwaitiska är den första kompletta kursen.</p></div>
 </section>
-<section id="translate" class="tab"><div class="eyebrow">Översätt</div><h1>Översätt naturligt</h1><div class="card"><p>Översättningsfunktionen är inte ansluten ännu.</p><p class="muted">Målet är att översätta hela meningens betydelse och sammanhang – inte ord för ord.</p></div></section>
+<section id="translate" class="tab">
+<div class="eyebrow">Översätt</div><h1>Översätt naturligt</h1>
+<div class="card hero"><p>Översätt vanliga uttryck mellan svenska och kuwaitisk arabiska. Vi visar betydelse och sammanhang – inte bara ord för ord.</p><span class="pill">Svenska ↔ kuwaitisk arabiska</span><span class="pill">Latinska bokstäver</span></div>
+<div class="card">
+ <label for="translateDirection"><strong>Översätt från</strong></label>
+ <select id="translateDirection" onchange="clearTranslation()"><option value="sv-ar">Svenska → Kuwaitisk arabiska</option><option value="ar-sv">Kuwaitisk arabiska → Svenska</option></select>
+ <label for="translateInput"><strong>Text eller uttryck</strong></label>
+ <textarea id="translateInput" rows="4" placeholder="Skriv en fras eller mening på svenska…" style="width:100%;margin-top:8px;padding:13px;border-radius:12px;border:1px solid var(--line);background:#241333;color:var(--cream);font:inherit;resize:vertical"></textarea>
+ <button class="primary" onclick="translateText()">Översätt</button>
+ <div id="translateResult" class="card" style="display:none;margin-top:16px" aria-live="polite"></div>
+ <div id="translateFeedback" class="feedback" aria-live="polite"></div>
+</div>
+<div class="card"><div class="eyebrow">Snabbfraser</div><h2>Prova ett vanligt uttryck</h2><div id="quickPhrases"></div></div>
+<div class="card"><h2>Om översättningen</h2><p class="muted">Den här första versionen använder ett kvalitetssäkrat, begränsat frasbibliotek från Lingoras kurs. Den kan känna igen fraser och vissa formuleringar, men är ännu inte en fri AI-översättare. Om texten inte finns i biblioteket säger Lingora det i stället för att hitta på en översättning. Kuwaitiska uttryck kan variera mellan talare.</p></div>
+</section>
 <section id="pronounce" class="tab">
 <div class="eyebrow">Uttal</div><h1>Träna ditt uttal</h1>
 <div class="card hero"><h2>Lyssna på dig själv</h2><p>Välj en kuwaitisk fras, säg den högt och spela upp din egen inspelning. Jämför med uttalstipsen och försök igen.</p><span class="pill">Mikrofonövning</span><span class="pill">Ingen arabisk skrift</span></div>
@@ -486,7 +501,58 @@ async function toggleRecording(){
 function playRecording(){if(!recordedUrl)return;const a=new Audio(recordedUrl);a.play().catch(()=>document.getElementById("recordStatus").textContent="Kunde inte spela upp inspelningen. Försök spela in igen.");}
 function clearRecording(){if(mediaRecorder&&mediaRecorder.state==="recording")mediaRecorder.stop();if(recordedUrl)URL.revokeObjectURL(recordedUrl);recordedUrl=null;recordedChunks=[];document.getElementById("playBtn").disabled=true;document.getElementById("recordStatus").textContent="Inspelningen är borttagen. Du kan spela in en ny.";document.getElementById("recordBtn").textContent="● Spela in min röst";}
 
+
+// Lingoras första översättningsbibliotek: kursfraser + uttryck som kvalitetssäkrats för prototypen.
+const translationExtras = [
+ ["Hej!","Hala","Vardaglig hälsning."],
+ ["Hej, vad roligt att se dig!","Hala wallah","Varm, informell hälsning."],
+ ["Hur mår du?","Shlonak? / Shlonich?","Shlonak till en man; shlonich till en kvinna."],
+ ["Bra, tack och lov.","Zain, alhamdulillah","Vanligt svar på hur någon mår."],
+ ["God morgon.","Sabah il-khair","Morgonhälsning."],
+ ["God morgon! (svar)","Sabah an-noor","Vanligt svar på Sabah il-khair."],
+ ["Vad heter du?","Shismak? / Shismich?","Shismak till en man; shismich till en kvinna."],
+ ["Jag heter …","Ismi …","Lägg till namnet efter ismi."],
+ ["Vart ska du?","Wain rayeh? / Wain rayha?","Rayeh till en man; rayha till en kvinna."],
+ ["Jag vill ha …","Abi …","Vanlig gulf-arabisk formulering."],
+ ["Jag vill inte ha.","Ma abi","Negation före abi."],
+ ["Det är inget problem.","Muu mushkila","Även mu mushkila förekommer i stavning."],
+ ["Hej då.","Ma'a as-salama","Används när man skiljs åt."],
+ ["Tack.","Shukran","Artigt tack; förstås brett i arabvärlden."],
+ ["Varsågod.","Afwan","Kan också betyda ingen orsak."],
+ ["Ja."," إي / اي (ee)","Återges här med latinska bokstäver som ee."],
+ ["Nej.","La","Kort nej."],
+ ["Jag förstår inte.","Ma afham","Bokstavligt: jag förstår inte."],
+ ["En gång till, tack.","Marra thaniya, law samaht","Artig begäran; tilltal kan variera."],
+ ["Var är …?","Wain …?","Lägg till platsen eller saken."],
+ ["Vad vill du ha?","Shinu tabi?","Här återges en vardaglig form riktad till en man."],
+ ["Jag saknar dig.","Mشتaq lak / مشتاق لج (mishtaq lak / mishtaq lich)","Translittereringen varierar; lak till man och lich till kvinna i dessa former."],
+ ["Jag är trött.","Ana ta'ban / ana ta'bana","Ta'ban maskulin form; ta'bana feminin form."],
+ ["Jag är glad.","Ana farhan / ana farhana","Farhan maskulin form; farhana feminin form."],
+ ["Välkommen!","Hala feek / Hala feech","Feek till man; feech till kvinna."],
+ ["Tack för maten.","Allah ya'teek il-afya","Vänlig fras efter mat; uttal och användning kan variera."]
+];
+function normText(x){return (x||"").toLowerCase().trim().replace(/[؟?!.،,;:]/g,"").replace(/\s+/g," ");}
+function allTranslationRows(){let rows=[]; lessons.forEach(l=>l.items.forEach(it=>rows.push({sv:it[1],ar:it[0],note:it[2],source:l.name})));translationExtras.forEach(x=>rows.push({sv:x[0],ar:x[1],note:x[2],source:"Lingoras frasbibliotek"}));return rows;}
+function clearTranslation(){document.getElementById("translateResult").style.display="none";document.getElementById("translateFeedback").textContent="";document.getElementById("translateInput").placeholder=document.getElementById("translateDirection").value==="sv-ar"?"Skriv en fras eller mening på svenska…":"Skriv en kuwaitisk fras med latinska bokstäver…";}
+function translateText(){
+ const input=document.getElementById("translateInput").value.trim(),dir=document.getElementById("translateDirection").value,res=document.getElementById("translateResult"),fb=document.getElementById("translateFeedback");
+ if(!input){fb.textContent="Skriv något du vill översätta först.";res.style.display="none";return;}
+ const rows=allTranslationRows(),key=normText(input);let hits=[];
+ for(const r of rows){const from=dir==="sv-ar"?r.sv:r.ar;const variants=from.split("/").map(normText);if(variants.includes(key))hits.push(r);}
+ if(!hits.length){for(const r of rows){const from=dir==="sv-ar"?r.sv:r.ar;const variants=from.split("/").map(normText);if(variants.some(v=>v.length>3&&(v.includes(key)||key.includes(v))))hits.push(r);}}
+ if(!hits.length){res.style.display="block";res.innerHTML='<div class="eyebrow">Ingen säker träff</div><p>Jag hittar inte den här texten i Lingoras nuvarande frasbibliotek.</p><p class="muted">Prova en kortare fras, till exempel ”Hur mår du?” eller ”Shlonak?”. Den här versionen gissar inte på fria översättningar.</p>';fb.textContent="";return;}
+ const unique=[...new Map(hits.map(r=>[(r.sv+"|"+r.ar),r])).values()].slice(0,4);
+ res.style.display="block";res.innerHTML='<div class="eyebrow">'+(dir==="sv-ar"?"Kuwaitisk arabiska":"Svenska")+'</div>'+unique.map(r=>{let main=dir==="sv-ar"?r.ar:r.sv,meaning=dir==="sv-ar"?r.sv:r.ar;return '<div class="translate-result-main">'+escapeHTML(main)+'</div><div class="translate-meta">Betydelse: '+escapeHTML(meaning)+'</div><p class="muted">'+escapeHTML(r.note||"")+'</p><div class="translate-meta">Källa: '+escapeHTML(r.source)+'</div>';}).join('<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">')+'<div class="translate-actions"><button class="ghost" onclick="copyTranslation()">Kopiera resultat</button><button class="ghost" onclick="useForPronunciation()">Öva uttalet</button></div>';
+ window.lastTranslation=unique.map(r=>dir==="sv-ar"?r.ar:r.sv).join(" / ");fb.textContent=unique.length>1?"Flera möjliga former visas – välj den som passar sammanhanget.":"Träff i Lingoras frasbibliotek.";
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function copyTranslation(){if(!window.lastTranslation)return;const t=window.lastTranslation;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>document.getElementById("translateFeedback").textContent="Översättningen är kopierad.").catch(()=>document.getElementById("translateFeedback").textContent="Kunde inte kopiera automatiskt. Markera texten och kopiera den.");}else{document.getElementById("translateFeedback").textContent="Markera resultatet och kopiera det.";}}
+function useForPronunciation(){showTab("pronounce");document.getElementById("recordStatus").textContent="Välj motsvarande fras i uttalsövningen och spela in dig själv.";}
+function renderQuickPhrases(){const box=document.getElementById("quickPhrases");if(!box)return;const picks=translationExtras.slice(0,10);box.innerHTML=picks.map((x,i)=>'<button class="quickphrase" onclick="quickTranslate('+i+')">'+escapeHTML(x[0])+' <span class="muted">→</span></button>').join("");}
+function quickTranslate(i){document.getElementById("translateDirection").value="sv-ar";document.getElementById("translateInput").value=translationExtras[i][0];translateText();window.scrollTo(0,0);}
+
+renderQuickPhrases();
 render();
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=7").catch(() => {})); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=8").catch(() => {})); }
 </script>
 </body></html>
