@@ -40,8 +40,8 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 <main>
 <section id="home" class="tab active">
 <div class="card hero"><div class="eyebrow">Välkommen till Lingora</div><h1>Arabiska, på ditt sätt.</h1><p>Lär dig prata naturligt med dialekter, vardagliga uttryck och tydliga svenska förklaringar. Vi börjar med kuwaitisk arabiska.</p><span class="pill">Bara tal och uttal</span><span class="pill">Svenska förklaringar</span><span class="pill">Alla dialektregioner</span><button class="primary" onclick="showTab('learn')">Fortsätt lära dig</button></div>
-<div class="card"><div class="row"><strong>Din utveckling</strong><strong id="percent">0 %</strong></div><div class="progress"><span id="bar"></span></div><div class="muted" id="learned">0 av 66 fraser övade</div></div>
-<div class="card"><div class="eyebrow">Dagens fokus</div><h2>Kuwaitisk arabiska</h2><p>Hälsa, prata om hemmet, planera dagen, äta ute och handla.</p><button class="ghost" onclick="showTab('learn')">Öppna lektionen →</button></div>
+<div class="card"><div class="row"><strong>Din utveckling</strong><strong id="percent">0 %</strong></div><div class="progress"><span id="bar"></span></div><div class="muted" id="learned">0 fraser övade</div></div>
+<div class="card"><div class="eyebrow">Dagens fokus</div><h2>Kuwaitisk arabiska</h2><p>Hälsa, vardag, familj, planer, mat och shopping på kuwaitisk arabiska.</p><button class="ghost" onclick="showTab('learn')">Öppna lektionen →</button></div>
 </section>
 <section id="learn" class="tab">
 <div class="eyebrow">Lär dig</div><h1>Välj dialekt</h1><p class="muted">Du kan byta dialekt när du vill. Kuwaitiska är första kursen.</p>
@@ -55,6 +55,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 <button class="ghost" onclick="setLesson(4)">5. Tid och planer</button>
 <button class="ghost" onclick="setLesson(5)">6. Mat</button>
 <button class="ghost" onclick="setLesson(6)">7. Handla</button>
+<button class="ghost" onclick="setLesson(7)">8. Familj</button>
 </div>
 <div class="card"><div class="eyebrow" id="lessonEyebrow">Lektion 1 · Hälsningar</div><h2 id="lessonTitle">Kom igång på kuwaitiska</h2><p class="muted">Läs uttalet med latinska bokstäver. Markera fraserna när du har övat dem högt.</p><div id="phrases"></div></div>
 <div id="lessonExtras"></div>
@@ -63,7 +64,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 </section>
 <section id="translate" class="tab"><div class="eyebrow">Översätt</div><h1>Översätt naturligt</h1><div class="card"><p>Översättningsfunktionen är inte ansluten ännu.</p><p class="muted">Målet är att översätta hela meningens betydelse och sammanhang – inte ord för ord.</p></div></section>
 <section id="pronounce" class="tab"><div class="eyebrow">Uttal</div><h1>Träna uttal</h1><div class="card"><p>Ljudövningar är under uppbyggnad.</p><p class="muted">Vi kommer att använda inspelat tal och kvalitetssäkring av personer som talar respektive dialekt. Inget automatiskt uppläst låtsasljud visas här.</p></div></section>
-<section id="profile" class="tab"><div class="eyebrow">Din profil</div><h1>Min utveckling</h1><div class="card"><h2>Fraser du har övat</h2><div id="profileCount">0 av 66</div><p class="muted">Dina markeringar sparas på den här enheten i webbläsaren.</p><button class="ghost" onclick="resetProgress()">Nollställ övningar</button></div><div class="card"><p>Gränssnittsspråk: svenska<br>Studiespråk: arabiska<br>Arabisk skrift: används inte i undervisningen</p></div></section>
+<section id="profile" class="tab"><div class="eyebrow">Din profil</div><h1>Min utveckling</h1><div class="card"><h2>Fraser du har övat</h2><div id="profileCount">0 fraser</div><p class="muted">Dina markeringar sparas på den här enheten i webbläsaren.</p><button class="ghost" onclick="resetProgress()">Nollställ övningar</button></div><div class="card"><p>Gränssnittsspråk: svenska<br>Studiespråk: arabiska<br>Arabisk skrift: används inte i undervisningen</p></div></section>
 </main>
 <nav><button class="active" data-tab="home" onclick="showTab('home')">⌂<br>Hem</button><button data-tab="learn" onclick="showTab('learn')">✦<br>Lär dig</button><button data-tab="translate" onclick="showTab('translate')">⇄<br>Översätt</button><button data-tab="pronounce" onclick="showTab('pronounce')">◖))<br>Uttal</button><button data-tab="profile" onclick="showTab('profile')">○<br>Profil</button></nav>
 <script>
@@ -148,7 +149,18 @@ const lessons=[
 ["3indak ...?","Har du ...? (till en man)","Till en kvinna: 3indich ...?"],
 ["3indich ...?","Har du ...? (till en kvinna)","Till en man: 3indak ...?"],
 ["Abi hadha","Jag vill ha den här","Ett enkelt sätt att be om en vara."],
-["Khalas, shukran","Det räcker, tack","Khalas kan betyda färdigt, nog eller det räcker beroende på sammanhang."]]}
+["Khalas, shukran","Det räcker, tack","Khalas kan betyda färdigt, nog eller det räcker beroende på sammanhang."]]},
+{title:"Familj och relationer",name:"Familj",items:[
+["Hatha ahali","Det här är min familj","Ahl/ahali används om familj och nära anhöriga."],
+["Hatha akhuuy","Det här är min bror","Akhuuy betyder min bror. Stavning med latinska bokstäver varierar."],
+["Hathi ukhti","Det här är min syster","Ukhti betyder min syster."],
+["Ummi","Min mamma","Ett vanligt ord för mamma; även yamma förekommer i vardagligt tal."],
+["Yuba","Pappa","Familjärt ord för pappa; uttal och ordval varierar mellan familjer."],
+["3indi awlad","Jag har barn","Awlad används om barn/söner i många sammanhang; exakt betydelse beror på kontext."],
+["Kam 3indak ikhwan?","Hur många syskon har du? (till en man)","3indak riktas här till en man. Till en kvinna: 3indich."],
+["Allah ykhaleehom","Må Gud bevara dem","Vänlig önskan om att någon ska få ha sina nära och kära kvar."],
+["A7eb ahali","Jag älskar min familj","A7eb = jag älskar. 7 återger ett arabiskt strupljud."],
+["Shlon ahlak?","Hur mår din familj?","En omtänksam fråga. Formuleringar kan variera mellan talare och familjer."]]}
 ];
 let lessonIndex=0,done=JSON.parse(localStorage.getItem("lingoraDone")||"[]"),qi=0,currentQuiz=[];
 function allItems(){return lessons.flatMap((l,li)=>l.items.map((p,i)=>({p,key:li+"-"+i})))}
@@ -220,6 +232,45 @@ function renderLessonExtras(){
  </div>`;
  return;
  }
+ if(lessonIndex===7){
+ el.innerHTML=`
+ <div class="card">
+  <div class="eyebrow">Dialog 1 · Presentera familjen</div><h2>Berätta om dina nära</h2>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Hala! Shlon ahlak?</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Zain, alhamdulillah. Allah ykhaleehom.</div>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Kam 3indak ikhwan?</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>3indi akhuuy wa ukht.</div>
+  <div class="lesson-note">Ungefär: Hej! Hur mår din familj? – Bra, tack och lov. Må Gud bevara dem. – Hur många syskon har du? – Jag har en bror och en syster. Dialogen är en pedagogisk övning; naturliga formuleringar kan variera mellan kuwaitiska talare.</div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Dialog 2 · Prata om någon hemma</div><h2>Fråga vem som är hemma</h2>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Wain ummik?</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Ummi bil-bait.</div>
+  <div class="dialogue-line"><span class="speaker">Person A</span>W abuuk?</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Barra, bas yerja3 ba3dain.</div>
+  <div class="lesson-note">Ungefär: Var är din mamma? – Min mamma är hemma. – Och din pappa? – Han är ute, men kommer tillbaka senare. Abuuk = din pappa (till en manlig samtalspartner); ordformer kan skilja sig beroende på vem du talar med.</div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Använd språket · Bygg egna meningar</div><h2>Berätta om din familj</h2>
+  <p><strong>Hatha ahali</strong> = Det här är min familj.</p>
+  <p><strong>3indi ...</strong> = Jag har ...</p>
+  <p><strong>A7eb ...</strong> = Jag älskar ...</p>
+  <p><strong>Ummi bil-bait</strong> = Min mamma är hemma.</p>
+  <div class="lesson-note">Byt ut familjeordet och säg hela meningen högt. Öva exempelvis: A7eb ahali – Jag älskar min familj. Tänk på att familjeord och tilltalsformer kan variera mellan hushåll.</div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Grammatik · Min och din</div><h2>Ägande i familjeord</h2>
+  <p><strong>Akhuuy</strong> = min bror</p><p><strong>Ukhti</strong> = min syster</p><p><strong>Ummi</strong> = min mamma</p><p><strong>Abuuk</strong> = din pappa (till en man)</p>
+  <div class="lesson-note">Arabiska använder ofta ändelser eller särskilda former för att visa vem någon tillhör. I de här exemplen lär du dig hela uttrycket som en fras. Uttalet återges med latinska bokstäver och kan stavas på flera sätt.</div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Dialogförståelse · Textövning</div><h2>Förstod du familjesamtalet?</h2>
+  <div class="comprehension-q"><strong>1. Vad betyder ”Ummi”?</strong><button onclick="checkComprehension(this,true,'Rätt! Ummi betyder min mamma.')">Min mamma</button><button onclick="checkComprehension(this,false,'Ummi betyder min mamma.')">Min syster</button><div class="comprehension-feedback"></div></div>
+  <div class="comprehension-q"><strong>2. Vad betyder ”3indi awlad”?</strong><button onclick="checkComprehension(this,false,'3indi awlad betyder jag har barn.')">Jag är hemma</button><button onclick="checkComprehension(this,true,'Rätt! Jag har barn.')">Jag har barn</button><div class="comprehension-feedback"></div></div>
+  <div class="comprehension-q"><strong>3. Vad uttrycker ”Allah ykhaleehom”?</strong><button onclick="checkComprehension(this,true,'Rätt! Det är en vänlig önskan om att Gud ska bevara dem.')">En varm önskan om att Gud bevarar dem</button><button onclick="checkComprehension(this,false,'Det är en varm önskan om att Gud ska bevara dem.')">Hur mycket kostar det?</button><div class="comprehension-feedback"></div></div>
+ </div>`;
+ return;
+ }
  if(lessonIndex!==0){el.innerHTML="";return;}
  el.innerHTML=`
  <div class="card">
@@ -266,6 +317,7 @@ function renderLessonExtras(){
    <div class="comprehension-feedback"></div>
   </div>
  </div>`;
+
 }
 function checkComprehension(btn,ok,message){
  const q=btn.parentElement;
