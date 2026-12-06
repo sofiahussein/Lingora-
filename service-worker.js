@@ -1,4 +1,4 @@
-const CACHE = "lingora-pwa-v15";
+const CACHE = "lingora-pwa-v16";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
