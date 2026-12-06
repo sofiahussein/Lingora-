@@ -59,6 +59,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 <button class="ghost" onclick="setLesson(7)">8. Familj</button>
 <button class="ghost" onclick="setLesson(8)">9. Känslor</button>
 <button class="ghost" onclick="setLesson(9)">10. Umgänge</button>
+<button class="ghost" onclick="setLesson(10)">11. Kärlek och romantik</button>
 </div>
 <div class="card"><div class="eyebrow" id="lessonEyebrow">Lektion 1 · Hälsningar</div><h2 id="lessonTitle">Kom igång på kuwaitiska</h2><p class="muted">Läs uttalet med latinska bokstäver. Markera fraserna när du har övat dem högt.</p><div id="phrases"></div></div>
 <div id="lessonExtras"></div>
@@ -233,6 +234,23 @@ const lessons=[
 ["Allah y7afthik","Må Gud bevara dig (till en kvinna)","Vänlig önskan. Till en man: Allah y7afthak."],
 ["Allah y7afthak","Må Gud bevara dig (till en man)","Maskulin tilltalsform i den här translittereringen."]]}
 
+,{title:"Kärlek och romantik",name:"Kärlek och romantik",items:[
+["Enta 7abeebi","Du är min älskling (till en man)","Kärleksfullt tilltal. Till en kvinna används ofta enti 7abeebti. Formerna behöver kontrolleras av kuwaitisk modersmålstalare."],
+["Enti 7abeebti","Du är min älskling (till en kvinna)","Feminin tilltalsform i den här translittereringen; uttal och stavning varierar."],
+["W7ashtni","Jag har saknat dig","Varm fras när ni träffas igen. Vanlig i flera gulfvarianter; kuwaitisk form bör granskas."],
+["Inta 3omri","Du är mitt liv (till en man)","Romantiskt uttryck. Till en kvinna: inti 3omri. Translittereringen är förenklad."],
+["Inti noor 3aini","Du är mina ögons ljus (till en kvinna)","Poetiskt kärleksuttryck; till en man kan formen vara inta noor 3aini."],
+["A7ess bil-ra7a ma3ak","Jag känner mig trygg/bekväm med dig","Pedagogiskt utkast; naturligt kuwaitiskt ordval behöver kontrolleras."],
+["A7eb ag3ad ma3ak","Jag tycker om att vara med dig","Uttrycker att man trivs i någons sällskap; behöver lokal kontroll av verbformen."],
+["Khalik yambi","Stanna hos mig","Varm önskan. Formuleringen är ett pedagogiskt utkast och behöver kontrolleras."],
+["Ma abi az3alak","Jag vill inte göra dig ledsen","Az3alak riktas här till en man; till en kvinna kan ändelsen skilja sig."],
+["Sam7ni, ya ro7i","Förlåt mig, min älskade","Ro7i är ett kärleksfullt tilltal i flera arabiska dialekter; kuwaitisk naturlighet bör granskas."],
+
+["Inta a7la shi fi 7ayati","Du är det finaste i mitt liv (till en man)","Till en kvinna: inti a7la shi fi 7ayati. Poetiskt uttryck; behöver modersmålskontroll."],
+["A7eb asma3 sotak","Jag älskar att höra din röst","Romantiskt uttryck; ordval och uttal kan variera regionalt."],
+["Daim afakker feek","Jag tänker alltid på dig (till en man)","Till en kvinna: daim afakker feech. Vardaglig translitterering; kontrollera lokalt."],
+["Inta aghla insan 3indi","Du är den viktigaste personen för mig (till en man)","Till en kvinna: inti aghla insan 3indi. Betydelsen är ungefärlig och bör granskas av modersmålstalare."],
+["Yalla nitla3 sawa","Kom, så går vi ut tillsammans","Pedagogiskt utkast; kontrollera naturlig kuwaitisk formulering innan användning."]]}
 ];
 let lessonIndex=0,done=JSON.parse(localStorage.getItem("lingoraDone")||"[]"),qi=0,currentQuiz=[];
 function allItems(){return lessons.flatMap((l,li)=>l.items.map((p,i)=>({p,key:li+"-"+i})))}
@@ -405,6 +423,20 @@ function renderLessonExtras(){
   <div class="comprehension-q"><strong>2. Vad betyder ”3indi awlad”?</strong><button onclick="checkComprehension(this,false,'3indi awlad betyder jag har barn.')">Jag är hemma</button><button onclick="checkComprehension(this,true,'Rätt! Jag har barn.')">Jag har barn</button><div class="comprehension-feedback"></div></div>
   <div class="comprehension-q"><strong>3. Vad uttrycker ”Allah ykhaleehom”?</strong><button onclick="checkComprehension(this,true,'Rätt! Det är en vänlig önskan om att Gud ska bevara dem.')">En varm önskan om att Gud bevarar dem</button><button onclick="checkComprehension(this,false,'Det är en varm önskan om att Gud ska bevara dem.')">Hur mycket kostar det?</button><div class="comprehension-feedback"></div></div>
  </div>`;
+ return;
+ }
+ if(lessonIndex===10){
+ el.innerHTML=`
+ <div class="card"><div class="eyebrow">Dialog · Ett kärleksfullt samtal</div><h2>Berätta vad någon betyder för dig</h2>
+ <div class="dialogue-line"><span class="speaker">Person A</span>W7ashtni. Shlonak?</div>
+ <div class="dialogue-line"><span class="speaker">Person B</span>Zain, alhamdulillah. W inti?</div>
+ <div class="dialogue-line"><span class="speaker">Person A</span>Ana zaina. A7eb ag3ad ma3ak.</div>
+ <div class="dialogue-line"><span class="speaker">Person B</span>W ana ba3ad. Inti 3omri.</div>
+ <div class="lesson-note">Ungefär: Jag har saknat dig. Hur mår du? – Bra, tack och lov. Och du? – Jag mår bra. Jag tycker om att vara med dig. – Jag också. Du är mitt liv. Dialogen är en pedagogisk övning, inte en verifierad ordagrann kuwaitisk inspelning.</div></div>
+ <div class="card"><div class="eyebrow">Språktips · Kärleksfullt tilltal</div><h2>Habibi och habibti</h2>
+ <p><strong>Habibi</strong> används ofta när du tilltalar en man. <strong>Habibti</strong> används ofta när du tilltalar en kvinna.</p>
+ <p><strong>Ya ro7i</strong> betyder ungefär ”min själ” och kan användas som ett kärleksfullt tilltal.</p>
+ <div class="lesson-note">Arabiska tilltalsformer kan ändras beroende på vem du pratar med. Alla fraser i den här lektionen är skrivna med latinska bokstäver. Translitterering och naturligt kuwaitiskt ordval måste granskas av en modersmålstalare innan de används som facit.</div></div>`;
  return;
  }
  if(lessonIndex!==0){el.innerHTML="";return;}
