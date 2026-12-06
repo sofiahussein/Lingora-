@@ -25,6 +25,13 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}.progress{height:8px;background:#594866;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--gold);width:0}
 .option{display:block;width:100%;text-align:left;margin:8px 0;background:#493456}.feedback{min-height:24px;color:var(--gold);font-size:14px}
 .small{font-size:12px;color:var(--muted)}.section-title{margin-top:24px}
+.dialogue-line{padding:9px 10px;border-bottom:1px solid var(--line);line-height:1.45}
+.dialogue-line:last-child{border-bottom:0}
+.speaker{color:var(--gold);font-weight:700;display:inline-block;min-width:76px}
+.lesson-note{background:#2b1c37;border-left:3px solid var(--gold);padding:11px 13px;border-radius:8px;margin:10px 0;color:var(--muted);font-size:13px;line-height:1.5}
+.comprehension-q{margin:14px 0;padding-top:10px;border-top:1px solid var(--line)}
+.comprehension-q button{display:block;width:100%;text-align:left;margin:7px 0;background:#493456}
+.comprehension-feedback{color:var(--gold);font-size:13px;min-height:20px}
 </style>
 </head>
 <body>
@@ -32,7 +39,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 <main>
 <section id="home" class="tab active">
 <div class="card hero"><div class="eyebrow">Välkommen till Lingora</div><h1>Arabiska, på ditt sätt.</h1><p>Lär dig prata naturligt med dialekter, vardagliga uttryck och tydliga svenska förklaringar. Vi börjar med kuwaitisk arabiska.</p><span class="pill">Bara tal och uttal</span><span class="pill">Svenska förklaringar</span><span class="pill">Alla dialektregioner</span><button class="primary" onclick="showTab('learn')">Fortsätt lära dig</button></div>
-<div class="card"><div class="row"><strong>Din utveckling</strong><strong id="percent">0 %</strong></div><div class="progress"><span id="bar"></span></div><div class="muted" id="learned">0 av 49 fraser övade</div></div>
+<div class="card"><div class="row"><strong>Din utveckling</strong><strong id="percent">0 %</strong></div><div class="progress"><span id="bar"></span></div><div class="muted" id="learned">0 av 56 fraser övade</div></div>
 <div class="card"><div class="eyebrow">Dagens fokus</div><h2>Kuwaitisk arabiska</h2><p>Hälsa, prata om hemmet, planera dagen, äta ute och handla.</p><button class="ghost" onclick="showTab('learn')">Öppna lektionen →</button></div>
 </section>
 <section id="learn" class="tab">
@@ -49,24 +56,32 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 <button class="ghost" onclick="setLesson(6)">7. Handla</button>
 </div>
 <div class="card"><div class="eyebrow" id="lessonEyebrow">Lektion 1 · Hälsningar</div><h2 id="lessonTitle">Kom igång på kuwaitiska</h2><p class="muted">Läs uttalet med latinska bokstäver. Markera fraserna när du har övat dem högt.</p><div id="phrases"></div></div>
+<div id="lessonExtras"></div>
 <div class="card"><div class="eyebrow">Öva förståelse</div><h2>Vad betyder frasen?</h2><div class="phrase" id="quizPhrase">Shlonak?</div><div id="options"></div><div class="feedback" id="feedback"></div><button class="ghost" onclick="nextQuiz()">Nästa fråga</button></div>
 </div><div id="coming" class="card" style="display:none"><h2>Kursen byggs ut</h2><p>Dialekten finns i Lingoras dialektbibliotek. Lektionerna kvalitetssäkras och läggs till stegvis. Kuwaitiska är den första kompletta kursen.</p></div>
 </section>
 <section id="translate" class="tab"><div class="eyebrow">Översätt</div><h1>Översätt naturligt</h1><div class="card"><p>Översättningsfunktionen är inte ansluten ännu.</p><p class="muted">Målet är att översätta hela meningens betydelse och sammanhang – inte ord för ord.</p></div></section>
 <section id="pronounce" class="tab"><div class="eyebrow">Uttal</div><h1>Träna uttal</h1><div class="card"><p>Ljudövningar är under uppbyggnad.</p><p class="muted">Vi kommer att använda inspelat tal och kvalitetssäkring av personer som talar respektive dialekt. Inget automatiskt uppläst låtsasljud visas här.</p></div></section>
-<section id="profile" class="tab"><div class="eyebrow">Din profil</div><h1>Min utveckling</h1><div class="card"><h2>Fraser du har övat</h2><div id="profileCount">0 av 49</div><p class="muted">Dina markeringar sparas på den här enheten i webbläsaren.</p><button class="ghost" onclick="resetProgress()">Nollställ övningar</button></div><div class="card"><p>Gränssnittsspråk: svenska<br>Studiespråk: arabiska<br>Arabisk skrift: används inte i undervisningen</p></div></section>
+<section id="profile" class="tab"><div class="eyebrow">Din profil</div><h1>Min utveckling</h1><div class="card"><h2>Fraser du har övat</h2><div id="profileCount">0 av 56</div><p class="muted">Dina markeringar sparas på den här enheten i webbläsaren.</p><button class="ghost" onclick="resetProgress()">Nollställ övningar</button></div><div class="card"><p>Gränssnittsspråk: svenska<br>Studiespråk: arabiska<br>Arabisk skrift: används inte i undervisningen</p></div></section>
 </main>
 <nav><button class="active" data-tab="home" onclick="showTab('home')">⌂<br>Hem</button><button data-tab="learn" onclick="showTab('learn')">✦<br>Lär dig</button><button data-tab="translate" onclick="showTab('translate')">⇄<br>Översätt</button><button data-tab="pronounce" onclick="showTab('pronounce')">◖))<br>Uttal</button><button data-tab="profile" onclick="showTab('profile')">○<br>Profil</button></nav>
 <script>
 const lessons=[
-{title:"Kom igång på kuwaitiska",name:"Hälsningar",items:[
-["Marhaba","Hej","En vanlig hälsning."],
-["Shlonak?","Hur mår du? (till en man)","Vardaglig fråga till en man."],
-["Shlonich?","Hur mår du? (till en kvinna)","Vardaglig fråga till en kvinna."],
-["Zain, alhamdulillah","Bra, tack och lov","Ett naturligt svar."],
-["Shismak?","Vad heter du? (till en man)","Fråga till en man."],
-["Shismich?","Vad heter du? (till en kvinna)","Fråga till en kvinna."],
-["Ismi ...","Jag heter ...","Byt ut punkterna mot ditt namn."]]},
+{title:"Hälsa och presentera dig",name:"Hälsningar",items:[
+["Hala","Hej!","En mycket vanlig, ledig hälsning i Kuwait och Gulfområdet."],
+["Hala wallah","Hej, vad roligt att se dig!","Varm och vänlig hälsning, särskilt mellan personer som känner varandra."],
+["As-salamu alaykum","Frid vare med dig/er","Hövlig hälsning som fungerar i många sociala sammanhang."],
+["Wa alaykum as-salam","Och frid vare med dig/er","Det vanliga svaret på As-salamu alaykum."],
+["Shlonak?","Hur mår du? (till en man)","Kuwaitisk/gulf-arabisk vardagsfråga till en man."],
+["Shlonich?","Hur mår du? (till en kvinna)","Motsvarande fråga till en kvinna. Stavningen med -ich återger ett vanligt kuwaitiskt uttal."],
+["Zain, alhamdulillah","Bra, tack och lov","Ett vanligt svar när någon frågar hur du mår."],
+["Alhamdulillah","Tack och lov","Kan användas som ett kort positivt svar eller som en del av ett längre svar."],
+["Shismak?","Vad heter du? (till en man)","Fråga till en man. Uttal och stavning kan variera."],
+["Shismich?","Vad heter du? (till en kvinna)","Motsvarande fråga till en kvinna."],
+["Ismi ...","Jag heter ...","Säg ditt namn efter Ismi."],
+["Sabah il-khair","God morgon","Vanlig morgonhälsning."],
+["Sabah an-noor","God morgon (svar)","Traditionellt svar på Sabah il-khair."],
+["Ma'a as-salama","Hej då / gå i frid","Vanlig fras när man skiljs åt."]]},
 {title:"Småprat i vardagen",name:"Vardag",items:[
 ["Shaku maku?","Vad händer? / Hur är läget?","Mycket vardagligt uttryck i Irak och delar av regionen; användning varierar."],
 ["Mafi mushkila","Inga problem","Används för att lugna eller svara att något går bra."],
@@ -118,12 +133,66 @@ const lessons=[
 ];
 let lessonIndex=0,done=JSON.parse(localStorage.getItem("lingoraDone")||"[]"),qi=0,currentQuiz=[];
 function allItems(){return lessons.flatMap((l,li)=>l.items.map((p,i)=>({p,key:li+"-"+i})))}
+function renderLessonExtras(){
+ const el=document.getElementById("lessonExtras");
+ if(lessonIndex!==0){el.innerHTML="";return;}
+ el.innerHTML=`
+ <div class="card">
+  <div class="eyebrow">Dialog 1 · När du träffar någon</div><h2>Hälsa och fråga hur läget är</h2>
+  <div class="dialogue-line"><span class="speaker">Person A</span>As-salamu alaykum</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Wa alaykum as-salam</div>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Hala! Shlonak?</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Zain, alhamdulillah.</div>
+  <div class="lesson-note">Betydelse: Hej! Hur mår du? – Bra, tack och lov. Dialogen visar en artig hälsning följd av ett mer vardagligt småprat.</div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Dialog 2 · På morgonen</div><h2>En kort morgonhälsning</h2>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Sabah il-khair</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Sabah an-noor</div>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Hala wallah!</div>
+  <div class="lesson-note">Sabah il-khair betyder ”god morgon”. Sabah an-noor är ett vanligt traditionellt svar. Hala wallah gör hälsningen varmare och mer personlig.</div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Grammatik · Du till man eller kvinna</div><h2>Lyssna efter slutet på ordet</h2>
+  <p>När du säger ”du” direkt till en person kan formen ändras beroende på om du pratar med en man eller en kvinna.</p>
+  <div class="row"><strong>Shlonak?</strong><span class="muted">till en man</span></div>
+  <div class="row"><strong>Shlonich?</strong><span class="muted">till en kvinna</span></div>
+  <div class="row"><strong>Shismak?</strong><span class="muted">till en man</span></div>
+  <div class="row"><strong>Shismich?</strong><span class="muted">till en kvinna</span></div>
+  <div class="lesson-note">Minnesregel: i den här vanliga kuwaitiska uttalsformen hör du ofta -ak när du talar till en man och -ich när du talar till en kvinna. Stavning med latinska bokstäver varierar mellan läromedel och talare.</div>
+  <p><strong>Presentera dig:</strong> Ismi Sofia = Jag heter Sofia. Byt ut namnet mot ditt eget.</p>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Dialogförståelse · Textövning</div><h2>Förstod du samtalet?</h2>
+  <p class="muted">Ljudinspelningar är inte inkopplade ännu. Läs dialogen ovan och svara på frågorna utifrån det du har förstått.</p>
+  <div class="comprehension-q"><strong>1. Vad säger Person A först?</strong>
+   <button onclick="checkComprehension(this,false,'Början är As-salamu alaykum – en hälsning.')">Hala wallah</button>
+   <button onclick="checkComprehension(this,true,'Rätt! As-salamu alaykum är den första hälsningen.')">As-salamu alaykum</button>
+   <div class="comprehension-feedback"></div>
+  </div>
+  <div class="comprehension-q"><strong>2. Vad betyder ”Zain, alhamdulillah”?</strong>
+   <button onclick="checkComprehension(this,true,'Rätt! Personen säger att allt är bra, tack och lov.')">Bra, tack och lov</button>
+   <button onclick="checkComprehension(this,false,'Titta på svaret i dialog 1: personen berättar hur hen mår.')">God morgon</button>
+   <div class="comprehension-feedback"></div>
+  </div>
+  <div class="comprehension-q"><strong>3. Vad svarar man ofta på ”Sabah il-khair”?</strong>
+   <button onclick="checkComprehension(this,false,'Det här är själva morgonhälsningen, inte det vanliga svaret.')">Ma'a as-salama</button>
+   <button onclick="checkComprehension(this,true,'Rätt! Sabah an-noor är ett traditionellt svar.')">Sabah an-noor</button>
+   <div class="comprehension-feedback"></div>
+  </div>
+ </div>`;
+}
+function checkComprehension(btn,ok,message){
+ const q=btn.parentElement;
+ q.querySelectorAll("button").forEach(b=>b.disabled=true);
+ q.querySelector(".comprehension-feedback").textContent=message;
+}
 function render(){
  const l=lessons[lessonIndex];
  document.getElementById("lessonEyebrow").textContent="Lektion "+(lessonIndex+1)+" · "+l.name;
  document.getElementById("lessonTitle").textContent=l.title;
  document.getElementById("phrases").innerHTML=l.items.map((p,i)=>{let key=lessonIndex+"-"+i,checked=done.includes(key);return `<div class="card" style="margin:9px 0;padding:13px"><div class="row"><div><div class="phrase">${p[0]}</div><div class="translation">${p[1]}</div><div class="small">${p[2]}</div></div><button class="${checked?"ghost":"primary"}" style="width:auto;margin:0" onclick="toggleDone('${key}')">${checked?"Övad ✓":"Öva"}</button></div></div>`}).join("");
- updateProgress();quiz();
+ renderLessonExtras();updateProgress();quiz();
 }
 function toggleDone(key){done=done.includes(key)?done.filter(x=>x!==key):[...done,key];localStorage.setItem("lingoraDone",JSON.stringify(done));render()}
 function updateProgress(){let total=allItems().length,n=done.length,p=Math.round(n/total*100);document.getElementById("percent").textContent=p+" %";document.getElementById("bar").style.width=p+"%";document.getElementById("learned").textContent=n+" av "+total+" fraser övade";document.getElementById("profileCount").textContent=n+" av "+total}
