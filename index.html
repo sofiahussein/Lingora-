@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#241333">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>Lingora – Arabiska</title>
 <style>
 :root{--plum:#241333;--plum2:#352044;--gold:#D8B66F;--cream:#F4EBDD;--muted:#c9bdcf;--card:#342442;--line:#594866}
@@ -99,7 +100,15 @@ const lessons=[
 ["Inshallah","Om Gud vill","Används ofta om något man hoppas eller planerar ska ske."],
 ["Khalas","Klart / det räcker / färdigt","Betydelsen beror på situation och tonfall."],
 ["La7tha","En sekund / vänta lite","7 återger ett djupt h-liknande ljud. Uttalet varierar."],
-["Mashkoor","Tack (till en man)","Ett vanligt tackuttryck i Kuwait. Till en kvinna: mashkoora."]]},
+["Mashkoor","Tack (till en man)","Ett vanligt tackuttryck i Kuwait. Till en kvinna: mashkoora."],
+["Ma fi mushkila","Det är inget problem","En vanlig vardaglig variant av 'inget problem'."],
+["Shway","Lite / en liten stund","Används både om mängd och tid beroende på sammanhang."],
+["Daqeeqa","En minut","Kan användas när du ber någon vänta en kort stund."],
+["Ana jay","Jag kommer / jag är på väg (man)","En vanlig maskulin form. En kvinna kan säga ana jaya."],
+["Ana jaya","Jag kommer / jag är på väg (kvinna)","Feminin form av uttrycket i den här vanliga translittereringen."],
+["Tawni wasalt","Jag har precis kommit fram","Vardagligt uttryck för att just ha anlänt."],
+["Ma adri","Jag vet inte","Används när du inte vet eller är säker."],
+["Shaku maku?","Hur är läget? / Vad händer?","Mycket känt irakiskt uttryck som också kan höras i Kuwait; använd det medvetet som regionalt färgat småprat."]]},
 {title:"På café och i butik",name:"På café",items:[
 ["Abi may","Jag vill ha vatten","Abi = jag vill ha; may = vatten i många Gulf-varianter."],
 ["Kam?","Hur mycket?","Fråga om pris eller antal."],
@@ -164,6 +173,22 @@ function renderLessonExtras(){
   <div class="lesson-note">Ungefär: Vad vill du göra nu? – Jag vill gå till mataffären. – Kom, jag följer med dig. – Okej, om Gud vill. I den här textövningen är vissa ord återgivna förenklat med latinska bokstäver; uttrycket ”med dig” varierar efter vem man talar till.</div>
  </div>
  <div class="card">
+  <div class="eyebrow">Dialog 3 · Du är på väg hem</div><h2>Berätta att du snart kommer</h2>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Wainak alheen?</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Ana barra, bas ana jay.</div>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Kam tabee?</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Daqeeqa, tawni wasalt.</div>
+  <div class="lesson-note">Ungefär: Var är du nu? – Jag är ute, men jag kommer. – Hur lång tid behöver du? – En minut, jag har precis kommit fram. Dialogen är en förenklad övningsdialog. Formuleringar och uttal kan variera mellan familjer och talare.</div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Använd språket · Bygg egna meningar</div><h2>Byt ut ett ord i taget</h2>
+  <p><strong>Abi ...</strong> = Jag vill ha ...</p>
+  <p><strong>Abi arouh ...</strong> = Jag vill gå/åka till ...</p>
+  <p><strong>Ana barra</strong> = Jag är ute</p>
+  <p><strong>Ana bil-bait</strong> = Jag är hemma</p>
+  <div class="lesson-note">Öva högt och byt ut platsen eller saken. Exempel: Abi arouh il-bait = Jag vill åka hem. Abi may = Jag vill ha vatten. Säg hela frasen, inte bara det nya ordet.</div>
+ </div>
+ <div class="card">
   <div class="eyebrow">Grammatik · Maskulin och feminin form</div><h2>Små skillnader gör stor skillnad</h2>
   <div class="row"><strong>Wain rayeh?</strong><span class="muted">till en man</span></div>
   <div class="row"><strong>Wain rayha?</strong><span class="muted">till en kvinna</span></div>
@@ -187,6 +212,10 @@ function renderLessonExtras(){
   <div class="comprehension-q"><strong>3. Vad betyder ”Khalas” i rätt sammanhang?</strong>
    <button onclick="checkComprehension(this,true,'Rätt! Det kan betyda klart, färdigt eller det räcker.')">Klart / färdigt / det räcker</button>
    <button onclick="checkComprehension(this,false,'Inte riktigt. Khalas används ofta för klart, färdigt eller det räcker.')">Var är du?</button><div class="comprehension-feedback"></div>
+  </div>
+  <div class="comprehension-q"><strong>4. Hur säger du ”Jag är hemma”?</strong>
+   <button onclick="checkComprehension(this,true,'Rätt! Ana bil-bait betyder jag är hemma.')">Ana bil-bait</button>
+   <button onclick="checkComprehension(this,false,'Inte riktigt. Ana barra betyder jag är ute.')">Ana barra</button><div class="comprehension-feedback"></div>
   </div>
  </div>`;
  return;
@@ -260,5 +289,6 @@ function nextQuiz(){quiz()}
 function resetProgress(){if(confirm("Vill du nollställa dina övningar?")){done=[];localStorage.setItem("lingoraDone","[]");render()}}
 function showTab(id){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));window.scrollTo(0,0)}
 render();
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {})); }
 </script>
 </body></html>
