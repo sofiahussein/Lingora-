@@ -34,6 +34,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 .comprehension-q button{display:block;width:100%;text-align:left;margin:7px 0;background:#493456}
 .comprehension-feedback{color:var(--gold);font-size:13px;min-height:20px}
 .translate-result-main{font:24px Georgia,serif;color:var(--gold);line-height:1.35;margin:8px 0}.translate-meta{font-size:12px;color:var(--muted);margin-bottom:8px}.quickphrase{display:block;width:100%;text-align:left;margin:7px 0;background:#493456}.translate-actions{display:flex;gap:8px;flex-wrap:wrap}.translate-actions button{flex:1}
+.pron-guide{margin-top:10px;padding:11px 12px;background:#2b1c37;border:1px solid #594866;border-radius:12px}.pron-guide summary{color:var(--gold);font-weight:700;cursor:pointer}.pron-guide p{font-size:13px;margin:8px 0;color:var(--muted)}.pron-chunks{font-size:18px;letter-spacing:.4px;color:var(--cream);line-height:1.6;margin:8px 0}.pron-sounds{font-size:12px;color:var(--muted);line-height:1.55}
 </style>
 </head>
 <body>
@@ -492,11 +493,38 @@ function checkComprehension(btn,ok,message){
  q.querySelectorAll("button").forEach(b=>b.disabled=true);
  q.querySelector(".comprehension-feedback").textContent=message;
 }
+function pronunciationGuide(raw){
+ const clean=String(raw||'').trim();
+ const variants=clean.split('/').map(x=>x.trim()).filter(Boolean);
+ const soundTips=[
+  [/3/,'3 = ett djupt halsljud (ʿayn). Börja långt bak i svalget; det är inte ett vanligt svenskt ljud.'],
+  [/7/,'7 = ett kraftigt h-ljud (ḥ) från svalget, tydligare och strävare än svenskt h.'],
+  [/kh/i,'kh = ett frikativt ljud långt bak i munnen, ungefär som skotskt ”loch”.'],
+  [/gh/i,'gh = ett tonande, skorrande halsljud; låt stämbanden vibrera.'],
+  [/sh/i,'sh = som svenskt ”sj”-nära eller engelskt ”sh” i ”shop”; exakt kvalitet varierar.'],
+  [/th/i,'th = tungan lätt mellan tänderna, som engelskt ”th” i ”think”.'],
+  [/dh/i,'dh = tonande ”th”, som i engelskt ”this”.'],
+  [/2/,'2 = ett kort glottisstopp, som en liten paus/stängning i halsen.'],
+  [/9/,'9 används i vissa translittereringar för ett mörkt/emfatiskt s-ljud; betydelsen kan variera mellan system.']
+ ];
+ function chunks(word){
+  // Approximate vowel-group split; keeps common two-letter consonants together.
+  const w=word.replace(/[^A-Za-z0-9']/g,''); if(!w)return word;
+  const digraphs=['sh','kh','gh','th','dh','ch']; let t=w.toLowerCase();
+  for(const d of digraphs)t=t.replaceAll(d,d[0]+'¤'+d[1]);
+  const parts=t.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy¤]+)?|[^aeiouy]+$/g)||[t];
+  return parts.join('·').replaceAll('¤','');
+ }
+ const syllables=variants.map(v=>v.split(/\s+/).map(chunks).join('   ')).join('   /   ');
+ const tips=soundTips.filter(([re])=>re.test(clean)).map(([,tip])=>tip);
+ const common='Säg långsamt först och bind sedan ihop orden. Vokalerna a, i och u uttalas tydligt; försök att inte lägga till ett extra svenskt e-ljud.';
+ return `<details class="pron-guide"><summary>Så uttalar du · steg för steg</summary><div class="pron-chunks">${escapeHTML(syllables)}</div><p>• Dela upp frasen vid punkterna och säg varje del lugnt. Sätt sedan ihop delarna till ett naturligt flöde.</p>${tips.length?`<div class="pron-sounds">${tips.map(t=>'• '+escapeHTML(t)).join('<br>')}</div>`:''}<p>${common}</p><p><em>Uppdelningen är en automatisk uttalshjälp utifrån latinsk stavning, inte en verifierad fonetisk transkription. Exakt kuwaitiskt uttal behöver kontrolleras av modersmålstalare.</em></p></details>`;
+}
 function render(){
  const l=lessons[lessonIndex];
  document.getElementById("lessonEyebrow").textContent="Lektion "+(lessonIndex+1)+" · "+l.name;
  document.getElementById("lessonTitle").textContent=l.title;
- document.getElementById("phrases").innerHTML=l.items.map((p,i)=>{let key=lessonIndex+"-"+i,checked=done.includes(key);return `<div class="card" style="margin:9px 0;padding:13px"><div class="row"><div><div class="phrase">${p[0]}</div><div class="translation">${p[1]}</div><div class="small">${p[2]}</div></div><button class="${checked?"ghost":"primary"}" style="width:auto;margin:0" onclick="toggleDone('${key}')">${checked?"Övad ✓":"Öva"}</button></div></div>`}).join("");
+ document.getElementById("phrases").innerHTML=l.items.map((p,i)=>{let key=lessonIndex+"-"+i,checked=done.includes(key);return `<div class="card" style="margin:9px 0;padding:13px"><div class="row"><div><div class="phrase">${p[0]}</div><div class="translation">${p[1]}</div><div class="small">${p[2]}</div>${pronunciationGuide(p[0])}</div><button class="${checked?"ghost":"primary"}" style="width:auto;margin:0" onclick="toggleDone('${key}')">${checked?"Övad ✓":"Öva"}</button></div></div>`}).join("");
  renderLessonExtras();updateProgress();quiz();
 }
 function toggleDone(key){done=done.includes(key)?done.filter(x=>x!==key):[...done,key];localStorage.setItem("lingoraDone",JSON.stringify(done));render()}
@@ -852,7 +880,7 @@ function translateText(){
  if(!hits.length){for(const r of rows){const from=dir==="sv-ar"?r.sv:r.ar;const variants=from.split("/").map(normText);if(variants.some(v=>v.length>3&&(v.includes(key)||key.includes(v))))hits.push(r);}}
  if(!hits.length){res.style.display="block";res.innerHTML='<div class="eyebrow">Ingen säker träff</div><p>Jag hittar inte den här texten i Lingoras nuvarande frasbibliotek.</p><p class="muted">Prova en kortare fras, till exempel ”Hur mår du?” eller ”Shlonak?”. Den här versionen gissar inte på fria översättningar.</p>';fb.textContent="";return;}
  const unique=[...new Map(hits.map(r=>[(r.sv+"|"+r.ar),r])).values()].slice(0,4);
- res.style.display="block";res.innerHTML='<div class="eyebrow">'+(dir==="sv-ar"?"Kuwaitisk arabiska":"Svenska")+'</div>'+unique.map(r=>{let main=dir==="sv-ar"?r.ar:r.sv,meaning=dir==="sv-ar"?r.sv:r.ar;return '<div class="translate-result-main">'+escapeHTML(main)+'</div><div class="translate-meta">Betydelse: '+escapeHTML(meaning)+'</div><p class="muted">'+escapeHTML(r.note||"")+'</p><div class="translate-meta">Källa: '+escapeHTML(r.source)+'</div>';}).join('<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">')+'<div class="translate-actions"><button class="ghost" onclick="copyTranslation()">Kopiera resultat</button><button class="ghost" onclick="useForPronunciation()">Öva uttalet</button></div>';
+ res.style.display="block";res.innerHTML='<div class="eyebrow">'+(dir==="sv-ar"?"Kuwaitisk arabiska":"Svenska")+'</div>'+unique.map(r=>{let main=dir==="sv-ar"?r.ar:r.sv,meaning=dir==="sv-ar"?r.sv:r.ar;return '<div class="translate-result-main">'+escapeHTML(main)+'</div><div class="translate-meta">Betydelse: '+escapeHTML(meaning)+'</div>'+pronunciationGuide(r.ar)+'<p class="muted">'+escapeHTML(r.note||"")+'</p><div class="translate-meta">Källa: '+escapeHTML(r.source)+'</div>';}).join('<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">')+'<div class="translate-actions"><button class="ghost" onclick="copyTranslation()">Kopiera resultat</button><button class="ghost" onclick="useForPronunciation()">Öva uttalet</button></div>';
  window.lastTranslation=unique.map(r=>dir==="sv-ar"?r.ar:r.sv).join(" / ");fb.textContent=unique.length>1?"Flera möjliga former visas – välj den som passar sammanhanget.":"Träff i Lingoras frasbibliotek.";
 }
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -864,6 +892,6 @@ function quickTranslate(i){document.getElementById("translateDirection").value="
 renderQuickPhrases();
 renderTranslationStats();
 render();
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=10").catch(() => {})); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=13").catch(() => {})); }
 </script>
 </body></html>
