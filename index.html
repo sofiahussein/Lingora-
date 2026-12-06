@@ -56,6 +56,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 <button class="ghost" onclick="setLesson(5)">6. Mat</button>
 <button class="ghost" onclick="setLesson(6)">7. Handla</button>
 <button class="ghost" onclick="setLesson(7)">8. Familj</button>
+<button class="ghost" onclick="setLesson(8)">9. Känslor</button>
 </div>
 <div class="card"><div class="eyebrow" id="lessonEyebrow">Lektion 1 · Hälsningar</div><h2 id="lessonTitle">Kom igång på kuwaitiska</h2><p class="muted">Läs uttalet med latinska bokstäver. Markera fraserna när du har övat dem högt.</p><div id="phrases"></div></div>
 <div id="lessonExtras"></div>
@@ -161,6 +162,20 @@ const lessons=[
 ["Allah ykhaleehom","Må Gud bevara dem","Vänlig önskan om att någon ska få ha sina nära och kära kvar."],
 ["A7eb ahali","Jag älskar min familj","A7eb = jag älskar. 7 återger ett arabiskt strupljud."],
 ["Shlon ahlak?","Hur mår din familj?","En omtänksam fråga. Formuleringar kan variera mellan talare och familjer."]]}
+,{title:"Känslor och åsikter",name:"Känslor",items:[
+["Ana far7ana","Jag är glad (om en kvinna)","Far7an används ofta om en man; far7ana om en kvinna. 7 återger ett strupljud."],
+["Ana z3lan","Jag är ledsen/upprörd (om en man)","Till en kvinna används ofta z3lana. Betydelsen beror på sammanhang och ton."],
+["Ana ta3ban","Jag är trött (om en man)","Till en kvinna: ana ta3bana."],
+["Ana mishghool","Jag är upptagen (om en man)","Till en kvinna kan formen mishghoola förekomma."],
+["Wa7ashtini","Jag har saknat dig","Varmt uttryck som används när man återser någon; ordformen riktas till en kvinna i den här vanliga formen."],
+["Wa7ashtni","Jag har saknat dig","En vanlig variant riktad till en man. Uttal och stavning varierar."],
+["A7eb hal-shay","Jag tycker om den här saken","A7eb kan betyda jag älskar eller tycker om beroende på sammanhang."],
+["Ma a7eb","Jag tycker inte om / jag gillar inte","Ma används här för att negera uttrycket."],
+["Ana ma afham","Jag förstår inte","Ett användbart uttryck när du behöver be någon förklara igen."],
+["Shway shway","Lite i taget / ta det lugnt","Upprepning förstärker betydelsen och kan uppmana någon att ta det lugnt."],
+["Wallah?","Verkligen? / Jag svär?","Betydelsen skiftar med tonfall och sammanhang."],
+["Inshallah","Om Gud vill","Vanligt uttryck när man talar om planer eller framtiden."]]}
+
 ];
 let lessonIndex=0,done=JSON.parse(localStorage.getItem("lingoraDone")||"[]"),qi=0,currentQuiz=[];
 function allItems(){return lessons.flatMap((l,li)=>l.items.map((p,i)=>({p,key:li+"-"+i})))}
@@ -229,6 +244,44 @@ function renderLessonExtras(){
    <button onclick="checkComprehension(this,true,'Rätt! Ana bil-bait betyder jag är hemma.')">Ana bil-bait</button>
    <button onclick="checkComprehension(this,false,'Inte riktigt. Ana barra betyder jag är ute.')">Ana barra</button><div class="comprehension-feedback"></div>
   </div>
+ </div>`;
+ return;
+ }
+ if(lessonIndex===8){
+ el.innerHTML=`
+ <div class="card">
+  <div class="eyebrow">Dialog 1 · Hur mår du egentligen?</div><h2>Berätta hur du känner</h2>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Shlonich? Shfeech?</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Ana ta3bana shway.</div>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Salamtich! Tabeen shay?</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>La, shukran. Ana zaina.</div>
+  <div class="lesson-note">Ungefär: Hur mår du? Vad är det med dig? – Jag är lite trött. – Hoppas det går över / krya på dig! Vill du ha något? – Nej tack, jag mår bra. Dialogen är en pedagogisk övning. Tilltal och exakt frasval kan variera.</div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Dialog 2 · Säg vad du tycker</div><h2>Hålla med och uttrycka en åsikt</h2>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Sh-rayich bil-film?</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Helw! A7eb hal-no3.</div>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Ana ba3ad a7ebah.</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Wallah? Zain!</div>
+  <div class="lesson-note">Ungefär: Vad tycker du om filmen? – Fin/bra! Jag gillar den här sortens film. – Jag gillar den också. – Verkligen? Bra! Dialogen innehåller en blandning av vardagliga uttryck; låt gärna en kuwaitisk modersmålstalare kontrollera ordval och uttal innan kursen används som facit.</div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Bygg egna meningar</div><h2>Beskriv hur du känner</h2>
+  <p><strong>Ana ...</strong> = Jag är ...</p><p><strong>Ana far7an / far7ana</strong> = Jag är glad (man/kvinna).</p>
+  <p><strong>Ana ta3ban / ta3bana</strong> = Jag är trött (man/kvinna).</p>
+  <p><strong>Ma a7eb ...</strong> = Jag tycker inte om ...</p>
+  <div class="lesson-note">Byt ut känsloordet och säg hela meningen. Öva både maskulin och feminin form. Former kan variera mellan talare och familjer.</div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Grammatik · Negation och genus</div><h2>Små ord som ändrar betydelsen</h2>
+  <p><strong>A7eb</strong> = jag tycker om / älskar.</p><p><strong>Ma a7eb</strong> = jag tycker inte om.</p>
+  <p><strong>Far7an</strong> = glad (manlig form).</p><p><strong>Far7ana</strong> = glad (kvinnlig form).</p>
+  <div class="lesson-note">I flera beskrivande ord markeras feminin form med ett avslutande -a/-ah i translitterering. Det är en förenklad minnesregel, inte en regel som gäller alla ord.</div>
+ </div>
+ <div class="card"><div class="eyebrow">Dialogförståelse · Textövning</div><h2>Förstod du samtalet?</h2>
+  <div class="comprehension-q"><strong>1. Vad betyder ”Ana ta3ban”?</strong><button onclick="checkComprehension(this,true,'Rätt! Jag är trött (maskulin form).')">Jag är trött</button><button onclick="checkComprehension(this,false,'Ana ta3ban betyder jag är trött.')">Jag är glad</button><div class="comprehension-feedback"></div></div>
+  <div class="comprehension-q"><strong>2. Vad betyder ”Ma a7eb”?</strong><button onclick="checkComprehension(this,false,'Ma a7eb betyder jag tycker inte om.')">Jag tycker om</button><button onclick="checkComprehension(this,true,'Rätt! Jag tycker inte om.')">Jag tycker inte om</button><div class="comprehension-feedback"></div></div>
+  <div class="comprehension-q"><strong>3. Vad betyder ”Shway shway”?</strong><button onclick="checkComprehension(this,true,'Rätt! Lite i taget eller ta det lugnt.')">Lite i taget / ta det lugnt</button><button onclick="checkComprehension(this,false,'Shway shway betyder lite i taget eller ta det lugnt.')">Jag saknar dig</button><div class="comprehension-feedback"></div></div>
  </div>`;
  return;
  }
@@ -341,6 +394,6 @@ function nextQuiz(){quiz()}
 function resetProgress(){if(confirm("Vill du nollställa dina övningar?")){done=[];localStorage.setItem("lingoraDone","[]");render()}}
 function showTab(id){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));window.scrollTo(0,0)}
 render();
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {})); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=5").catch(() => {})); }
 </script>
 </body></html>
