@@ -3,11 +3,6 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#241333">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Lingora">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/lingora-192.png">
 <title>Lingora – Arabiska</title>
 <style>
 :root{--plum:#241333;--plum2:#352044;--gold:#D8B66F;--cream:#F4EBDD;--muted:#c9bdcf;--card:#342442;--line:#594866}
@@ -37,8 +32,8 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 <main>
 <section id="home" class="tab active">
 <div class="card hero"><div class="eyebrow">Välkommen till Lingora</div><h1>Arabiska, på ditt sätt.</h1><p>Lär dig prata naturligt med dialekter, vardagliga uttryck och tydliga svenska förklaringar. Vi börjar med kuwaitisk arabiska.</p><span class="pill">Bara tal och uttal</span><span class="pill">Svenska förklaringar</span><span class="pill">Alla dialektregioner</span><button class="primary" onclick="showTab('learn')">Fortsätt lära dig</button></div>
-<div class="card"><div class="row"><strong>Din utveckling</strong><strong id="percent">0 %</strong></div><div class="progress"><span id="bar"></span></div><div class="muted" id="learned">0 av 7 fraser övade</div></div>
-<div class="card"><div class="eyebrow">Dagens fokus</div><h2>Kuwaitisk arabiska</h2><p>Hälsa, presentera dig och klara enkla vardagssamtal.</p><button class="ghost" onclick="showTab('learn')">Öppna lektionen →</button></div>
+<div class="card"><div class="row"><strong>Din utveckling</strong><strong id="percent">0 %</strong></div><div class="progress"><span id="bar"></span></div><div class="muted" id="learned">0 av 49 fraser övade</div></div>
+<div class="card"><div class="eyebrow">Dagens fokus</div><h2>Kuwaitisk arabiska</h2><p>Hälsa, prata om hemmet, planera dagen, äta ute och handla.</p><button class="ghost" onclick="showTab('learn')">Öppna lektionen →</button></div>
 </section>
 <section id="learn" class="tab">
 <div class="eyebrow">Lär dig</div><h1>Välj dialekt</h1><p class="muted">Du kan byta dialekt när du vill. Kuwaitiska är första kursen.</p>
@@ -53,7 +48,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 </section>
 <section id="translate" class="tab"><div class="eyebrow">Översätt</div><h1>Översätt naturligt</h1><div class="card"><p>Översättningsfunktionen är inte ansluten ännu.</p><p class="muted">Målet är att översätta hela meningens betydelse och sammanhang – inte ord för ord.</p></div></section>
 <section id="pronounce" class="tab"><div class="eyebrow">Uttal</div><h1>Träna uttal</h1><div class="card"><p>Ljudövningar är under uppbyggnad.</p><p class="muted">Vi kommer att använda inspelat tal och kvalitetssäkring av personer som talar respektive dialekt. Inget automatiskt uppläst låtsasljud visas här.</p></div></section>
-<section id="profile" class="tab"><div class="eyebrow">Din profil</div><h1>Min utveckling</h1><div class="card"><h2>Fraser du har övat</h2><div id="profileCount">0 av 7</div><p class="muted">Dina markeringar sparas på den här enheten i webbläsaren.</p><button class="ghost" onclick="resetProgress()">Nollställ övningar</button></div><div class="card"><p>Gränssnittsspråk: svenska<br>Studiespråk: arabiska<br>Arabisk skrift: används inte i undervisningen</p></div></section>
+<section id="profile" class="tab"><div class="eyebrow">Din profil</div><h1>Min utveckling</h1><div class="card"><h2>Fraser du har övat</h2><div id="profileCount">0 av 49</div><p class="muted">Dina markeringar sparas på den här enheten i webbläsaren.</p><button class="ghost" onclick="resetProgress()">Nollställ övningar</button></div><div class="card"><p>Gränssnittsspråk: svenska<br>Studiespråk: arabiska<br>Arabisk skrift: används inte i undervisningen</p></div></section>
 </main>
 <nav><button class="active" data-tab="home" onclick="showTab('home')">⌂<br>Hem</button><button data-tab="learn" onclick="showTab('learn')">✦<br>Lär dig</button><button data-tab="translate" onclick="showTab('translate')">⇄<br>Översätt</button><button data-tab="pronounce" onclick="showTab('pronounce')">◖))<br>Uttal</button><button data-tab="profile" onclick="showTab('profile')">○<br>Profil</button></nav>
 <script>
@@ -82,6 +77,38 @@ const lessons=[
 ["Ma abi","Jag vill inte ha","Negation före abi."],
 ["Al-hساب, law samaht","Notan, tack","Artig fras på restaurang; uttal kan variera."],
 ["Yislamo","Tack / må Gud ge dig välmående","Vardagligt tack som kan höras i Gulfområdet."]]}
+,{title:"Hemma och familjen",name:"Hemma",items:[
+["Ana bil-bait","Jag är hemma","Bil-bait betyder hemma/i huset."],
+["Ana barra","Jag är ute","Används när du är utanför hemmet."],
+["Wainak?","Var är du? (till en man)","Till en kvinna säger man wainich?"],
+["Wainich?","Var är du? (till en kvinna)","Till en man säger man wainak?"],
+["Ta3al","Kom! (till en man)","Till en kvinna: ta3ali."],
+["Ta3ali","Kom! (till en kvinna)","Till en man: ta3al."],
+["Istanna shway","Vänta lite","Ett vanligt vardagligt sätt att be någon vänta."]]},
+{title:"Tid och planer",name:"Tid och planer",items:[
+["Al7een","Nu","7 återger ett arabiskt strupljud."],
+["Ba3dain","Senare","Används när något ska ske senare."],
+["Bukra","Imorgon","Vanligt tidsord i många dialekter."],
+["Embare7","Igår","Uttalet kan skilja sig mellan talare."],
+["Daqeeqa bas","Bara en minut","Bas betyder här bara."],
+["Yalla nimshi","Kom, vi går","Ett uttryck för att börja gå."],
+["Ma adri","Jag vet inte","Används i vardagliga samtal."]]},
+{title:"Mat och restaurang",name:"Mat",items:[
+["Ana yoo3ana","Jag är hungrig (kvinna)","En man säger ana yoo3an."],
+["Ana yoo3an","Jag är hungrig (man)","En kvinna säger ana yoo3ana."],
+["Ana 3aTshana","Jag är törstig (kvinna)","En man säger ana 3aTshan."],
+["Lazeez","Gott / utsökt","Kan beskriva mat som smakar gott."],
+["Sahtein","Smaklig måltid","Sägs ofta till någon som äter."],
+["Ma abi 7ar","Jag vill inte ha starkt","7ar betyder starkt/hett om mat."],
+["El-7ساب, law sama7t","Notan, tack","Artig fras; uttalet varierar mellan talare."]]},
+{title:"Handla och fråga om pris",name:"Handla",items:[
+["Bikam hatha?","Hur mycket kostar det här?","Hatha betyder det här; formen kan ändras beroende på saken."],
+["Ghali","Dyrt","Används om ett pris eller en vara."],
+["Rkhees","Billigt","Kh återger ett strävt h-ljud."],
+["3indak ...?","Har du ...? (till en man)","Till en kvinna: 3indich ...?"],
+["3indich ...?","Har du ...? (till en kvinna)","Till en man: 3indak ...?"],
+["Abi hadha","Jag vill ha den här","Ett enkelt sätt att be om en vara."],
+["Khalas, shukran","Det räcker, tack","Khalas kan betyda färdigt, nog eller det räcker beroende på sammanhang."]]}
 ];
 let lessonIndex=0,done=JSON.parse(localStorage.getItem("lingoraDone")||"[]"),qi=0,currentQuiz=[];
 function allItems(){return lessons.flatMap((l,li)=>l.items.map((p,i)=>({p,key:li+"-"+i})))}
@@ -102,10 +129,5 @@ function nextQuiz(){quiz()}
 function resetProgress(){if(confirm("Vill du nollställa dina övningar?")){done=[];localStorage.setItem("lingoraDone","[]");render()}}
 function showTab(id){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));window.scrollTo(0,0)}
 render();
-</script>
-<script>
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
-}
 </script>
 </body></html>
