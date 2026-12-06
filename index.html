@@ -252,6 +252,53 @@ const lessons=[
 ["Daim afakker feek","Jag tänker alltid på dig (till en man)","Till en kvinna: daim afakker feech. Vardaglig translitterering; kontrollera lokalt."],
 ["Inta aghla insan 3indi","Du är den viktigaste personen för mig (till en man)","Till en kvinna: inti aghla insan 3indi. Betydelsen är ungefärlig och bör granskas av modersmålstalare."],
 ["Yalla nitla3 sawa","Kom, så går vi ut tillsammans","Pedagogiskt utkast; kontrollera naturlig kuwaitisk formulering innan användning."]]}
+,
+{title:"Siffror 0–20",name:"Siffror",items:[
+["Sifr","Noll","Siffran 0. Uttalet skrivs här med latinska bokstäver."],
+["Wa7id","Ett","7 markerar ett djupt h-ljud från svalget."],
+["Ithnain","Två","Dela gärna upp ordet i två ljuddelar när du övar."],
+["Thalatha","Tre","th uttalas med tungspetsen lätt mellan tänderna."],
+["Arba3a","Fyra","3 markerar ett djupt halsljud som saknar direkt motsvarighet på svenska."],
+["Khamsa","Fem","kh är ett strävt ljud långt bak i munnen."],
+["Sitta","Sex","Dubbelkonsonanten hålls lite längre än ett vanligt t."],
+["Sab3a","Sju","3 är ett djupt halsljud."],
+["Thamanya","Åtta","th uttalas med tungan lätt mellan tänderna."],
+["Tis3a","Nio","3 är ett djupt halsljud."],
+["3ashara","Tio","Börja med halsljudet 3 och fortsätt mjukt."],
+["11 – 7idash","Elva","Talformen kan variera något i vardagligt tal."],
+["12 – ithna3ash","Tolv","3 återger ett djupt halsljud."],
+["13 – thal ta3ash","Tretton","Öva först långsamt och bind sedan ihop delarna."],
+["14 – arba3tash","Fjorton","3 är ett djupt halsljud."],
+["15 – khamstash","Femton","kh uttalas långt bak i munnen."],
+["16 – sittash","Sexton","Håll t-ljudet tydligt."],
+["17 – sab3tash","Sjutton","3 är ett djupt halsljud."],
+["18 – thamantash","Arton","th uttalas med tungan lätt mellan tänderna."],
+["19 – tis3tash","Nitton","3 är ett djupt halsljud."],
+["3ishreen","Tjugo","3 markerar ett djupt halsljud."]
+]},
+{title:"Färger",name:"Färger",items:[
+["A7mar","Röd (maskulin form)","7 är ett djupt h-ljud från svalget."],
+["7amra","Röd (feminin form)","Färgens form kan ändras beroende på substantivets genus."],
+["Azrag","Blå (maskulin form)","Betona första delen lätt och håll g-ljudet tydligt."],
+["Zarga","Blå (feminin form)","Feminin form; färgord böjs efter det som beskrivs."],
+["Akhdar","Grön (maskulin form)","kh är ett strävt ljud långt bak i munnen."],
+["Khadra","Grön (feminin form)","Lägg märke till den kortare feminina ändelsen."],
+["Asfar","Gul (maskulin form)","Säg vokalerna tydligt och utan extra svenskt e-ljud."],
+["Safra","Gul (feminin form)","Feminin form av färgordet."],
+["Aswad","Svart (maskulin form)","Håll w-ljudet mjukt mellan vokalerna."],
+["Sawda","Svart (feminin form)","Feminin form; uttalet kan variera mellan talare."],
+["Abyadh","Vit (maskulin form)","dh återger ett tonande th-ljud, med tungan lätt mellan tänderna."],
+["Baydha","Vit (feminin form)","Feminin form av färgordet."]
+]},
+{title:"Veckodagar",name:"Veckodagar",items:[
+["Al-a7ad","Söndag","7 är ett djupt h-ljud från svalget."],
+["Al-ithnain","Måndag","Öva ordet i lugna delar och bind ihop det."],
+["Ath-thulatha","Tisdag","th uttalas med tungspetsen lätt mellan tänderna."],
+["Al-arbi3a","Onsdag","3 markerar ett djupt halsljud."],
+["Al-khamees","Torsdag","kh är ett strävt ljud långt bak i munnen."],
+["Al-jum3a","Fredag","3 är ett djupt halsljud."],
+["As-sabt","Lördag","Håll s-ljudet tydligt i början."]
+]}
 ];
 let lessonIndex=0,done=JSON.parse(localStorage.getItem("lingoraDone")||"[]"),qi=0,currentQuiz=[];
 function allItems(){return lessons.flatMap((l,li)=>l.items.map((p,i)=>({p,key:li+"-"+i})))}
