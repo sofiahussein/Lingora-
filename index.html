@@ -67,7 +67,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 </section>
 <section id="translate" class="tab">
 <div class="eyebrow">Översätt</div><h1>Översätt naturligt</h1>
-<div class="card hero"><p>Översätt vanliga uttryck mellan svenska och kuwaitisk arabiska. Vi visar betydelse och sammanhang – inte bara ord för ord.</p><span class="pill">Svenska ↔ kuwaitisk arabiska</span><span class="pill">Latinska bokstäver</span></div>
+<div class="card hero"><p>Sök bland Lingoras kuwaitiska uttryck och kursfraser. Resultatet visar naturliga formuleringar, tilltal och sammanhang där vi har en motsvarande fras.</p><span class="pill">Svenska ↔ kuwaitisk arabiska</span><span class="pill">Latinska bokstäver</span></div>
 <div class="card">
  <label for="translateDirection"><strong>Översätt från</strong></label>
  <select id="translateDirection" onchange="clearTranslation()"><option value="sv-ar">Svenska → Kuwaitisk arabiska</option><option value="ar-sv">Kuwaitisk arabiska → Svenska</option></select>
@@ -78,7 +78,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
  <div id="translateFeedback" class="feedback" aria-live="polite"></div>
 </div>
 <div class="card"><div class="eyebrow">Snabbfraser</div><h2>Prova ett vanligt uttryck</h2><div id="quickPhrases"></div></div>
-<div class="card"><h2>Om översättningen</h2><p class="muted">Den här första versionen använder ett kvalitetssäkrat, begränsat frasbibliotek från Lingoras kurs. Den kan känna igen fraser och vissa formuleringar, men är ännu inte en fri AI-översättare. Om texten inte finns i biblioteket säger Lingora det i stället för att hitta på en översättning. Kuwaitiska uttryck kan variera mellan talare.</p></div>
+<div class="card"><h2>Om översättningen</h2><p class="muted">Lingora använder just nu ett lokalt frasbibliotek – ingen AI-tjänst eller extra API-kostnad. Du kan söka bland tillagda ord och meningar, men helt fria texter kan ännu inte översättas. Om ingen säker motsvarighet finns säger appen det i stället för att gissa. Nya uttryck är arbetsmaterial och behöver granskas av en kuwaitisk modersmålstalare innan de kan betraktas som kvalitetssäkrade.</p></div>
 </section>
 <section id="pronounce" class="tab">
 <div class="eyebrow">Uttal</div><h1>Träna ditt uttal</h1>
@@ -519,17 +519,49 @@ const translationExtras = [
  ["Hej då.","Ma'a as-salama","Används när man skiljs åt."],
  ["Tack.","Shukran","Artigt tack; förstås brett i arabvärlden."],
  ["Varsågod.","Afwan","Kan också betyda ingen orsak."],
- ["Ja."," إي / اي (ee)","Återges här med latinska bokstäver som ee."],
+ ["Ja.","Ee","Latinsk återgivning av ett vanligt ja-svar."],
  ["Nej.","La","Kort nej."],
  ["Jag förstår inte.","Ma afham","Bokstavligt: jag förstår inte."],
  ["En gång till, tack.","Marra thaniya, law samaht","Artig begäran; tilltal kan variera."],
  ["Var är …?","Wain …?","Lägg till platsen eller saken."],
  ["Vad vill du ha?","Shinu tabi?","Här återges en vardaglig form riktad till en man."],
- ["Jag saknar dig.","Mشتaq lak / مشتاق لج (mishtaq lak / mishtaq lich)","Translittereringen varierar; lak till man och lich till kvinna i dessa former."],
+ ["Jag saknar dig.","Mishtaq lak / mishtaq lich","Lak till man och lich till kvinna i dessa former; translitterering varierar."],
  ["Jag är trött.","Ana ta'ban / ana ta'bana","Ta'ban maskulin form; ta'bana feminin form."],
  ["Jag är glad.","Ana farhan / ana farhana","Farhan maskulin form; farhana feminin form."],
  ["Välkommen!","Hala feek / Hala feech","Feek till man; feech till kvinna."],
- ["Tack för maten.","Allah ya'teek il-afya","Vänlig fras efter mat; uttal och användning kan variera."]
+ ["Tack för maten.","Allah ya'teek il-afya","Vänlig fras efter mat; uttal och användning kan variera."],
+ ["Hur var din dag?","Shlon kan yoomak? / Shlon kan yoomich?","Fråga om dagen; ändelsen anpassas efter vem du talar med."],
+ ["Vad gör du?","Sh-tisawwi?","Vardaglig fråga; formen kan variera med tilltal."],
+ ["Vad händer?","Sh-salfa?","Ledigt småprat: ungefär vad är nytt eller vad händer?"],
+ ["Jag är på väg.","Ana yay / ana tayya","Kort vardagligt uttryck; uttal och form varierar."],
+ ["Jag kommer snart.","Yay alheen","Ungefär: jag kommer nu/snart; sammanhanget avgör."],
+ ["Vänta lite.","Istanna shway","Vardaglig uppmaning att vänta en liten stund."],
+ ["Ingen fara.","Ma fi mushkila","Lugnande svar; förekommer i flera dialekter."],
+ ["Det gör inget.","Aadi","Ungefär: det är okej/ingen fara."],
+ ["Verkligen?","Sij?","Kort reaktion; tonfall påverkar betydelsen."],
+ ["På riktigt?","Min sij?","Fråga för att visa förvåning eller kontrollera något."],
+ ["Jag vet.","Adri","Vardaglig form för jag vet."],
+ ["Jag vet inte.","Ma adri","Vardaglig negation: jag vet inte."],
+ ["Jag tror det.","Aẓun","Translitterering och uttal varierar; kontrollera med modersmålstalare."],
+ ["Kanske.","Yimkin","Vanligt ord för kanske; delas med flera dialekter."],
+ ["Självklart.","Tab'an","Bekräftande uttryck; betoning och tonfall spelar roll."],
+ ["Det beror på.","Hasab","Kort form; kan behöva byggas ut i en hel mening."],
+ ["Jag håller med.","Ana ma'ak / ana ma'ach","Ma'ak till man; ma'ach till kvinna i dessa former."],
+ ["Jag håller inte med.","Ma atafiq ma'ak / ma'ach","Formuleringen är mer formell än vardagligt småprat."],
+ ["Jag är upptagen.","Ana mashghool / mashghoola","Maskulin respektive feminin form."],
+ ["Jag är ledig.","Ana fadi / ana fadya","Fadi maskulin form; fadya feminin form. Behöver modersmålskontroll."],
+ ["Jag är hungrig.","Ana yoo'an / ana yoo'ana","Maskulin respektive feminin form; uttalet kan variera."],
+ ["Jag är törstig.","Ana atshan / ana atshana","Maskulin respektive feminin form."],
+ ["Jag är hemma.","Ana bil bait","Vardaglig formulering: jag är hemma."],
+ ["Jag är på jobbet.","Ana bish-shughl","Vardaglig formulering: jag är på arbetet."],
+ ["Vi ses senare.","Nshoofak ba'dain / nshoofich ba'dain","Till man respektive kvinna."],
+ ["Hör av dig.","Kallimni","Ungefär ring eller kontakta mig; formen behöver kontrolleras i sammanhang."],
+ ["Ta hand om dig.","Dair balak / dairi balik","Uttryck och form varierar; kräver kontroll i sammanhang."],
+ ["Jag är ledsen.","Ana asif / ana asfa","Maskulin respektive feminin form."],
+ ["Förlåt.","Asif / asfa","Maskulin respektive feminin talarform."],
+ ["Jag älskar dig.","Ahebak / ahebech","Ahebak till man; ahebech till kvinna."],
+ ["Jag behöver hjälp.","Abe mosa'ada","Vardaglig formulering för att be om hjälp."],
+ ["Kan du hjälpa mig?","Tigdar tsa'edni?","Tilltal kan behöva anpassas; uttrycket förstås i Gulfområdet."]
 ];
 function normText(x){return (x||"").toLowerCase().trim().replace(/[؟?!.،,;:]/g,"").replace(/\s+/g," ");}
 function allTranslationRows(){let rows=[]; lessons.forEach(l=>l.items.forEach(it=>rows.push({sv:it[1],ar:it[0],note:it[2],source:l.name})));translationExtras.forEach(x=>rows.push({sv:x[0],ar:x[1],note:x[2],source:"Lingoras frasbibliotek"}));return rows;}
@@ -553,6 +585,6 @@ function quickTranslate(i){document.getElementById("translateDirection").value="
 
 renderQuickPhrases();
 render();
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=8").catch(() => {})); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=9").catch(() => {})); }
 </script>
 </body></html>
