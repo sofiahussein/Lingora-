@@ -39,7 +39,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 <main>
 <section id="home" class="tab active">
 <div class="card hero"><div class="eyebrow">Välkommen till Lingora</div><h1>Arabiska, på ditt sätt.</h1><p>Lär dig prata naturligt med dialekter, vardagliga uttryck och tydliga svenska förklaringar. Vi börjar med kuwaitisk arabiska.</p><span class="pill">Bara tal och uttal</span><span class="pill">Svenska förklaringar</span><span class="pill">Alla dialektregioner</span><button class="primary" onclick="showTab('learn')">Fortsätt lära dig</button></div>
-<div class="card"><div class="row"><strong>Din utveckling</strong><strong id="percent">0 %</strong></div><div class="progress"><span id="bar"></span></div><div class="muted" id="learned">0 av 56 fraser övade</div></div>
+<div class="card"><div class="row"><strong>Din utveckling</strong><strong id="percent">0 %</strong></div><div class="progress"><span id="bar"></span></div><div class="muted" id="learned">0 av 66 fraser övade</div></div>
 <div class="card"><div class="eyebrow">Dagens fokus</div><h2>Kuwaitisk arabiska</h2><p>Hälsa, prata om hemmet, planera dagen, äta ute och handla.</p><button class="ghost" onclick="showTab('learn')">Öppna lektionen →</button></div>
 </section>
 <section id="learn" class="tab">
@@ -62,7 +62,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 </section>
 <section id="translate" class="tab"><div class="eyebrow">Översätt</div><h1>Översätt naturligt</h1><div class="card"><p>Översättningsfunktionen är inte ansluten ännu.</p><p class="muted">Målet är att översätta hela meningens betydelse och sammanhang – inte ord för ord.</p></div></section>
 <section id="pronounce" class="tab"><div class="eyebrow">Uttal</div><h1>Träna uttal</h1><div class="card"><p>Ljudövningar är under uppbyggnad.</p><p class="muted">Vi kommer att använda inspelat tal och kvalitetssäkring av personer som talar respektive dialekt. Inget automatiskt uppläst låtsasljud visas här.</p></div></section>
-<section id="profile" class="tab"><div class="eyebrow">Din profil</div><h1>Min utveckling</h1><div class="card"><h2>Fraser du har övat</h2><div id="profileCount">0 av 56</div><p class="muted">Dina markeringar sparas på den här enheten i webbläsaren.</p><button class="ghost" onclick="resetProgress()">Nollställ övningar</button></div><div class="card"><p>Gränssnittsspråk: svenska<br>Studiespråk: arabiska<br>Arabisk skrift: används inte i undervisningen</p></div></section>
+<section id="profile" class="tab"><div class="eyebrow">Din profil</div><h1>Min utveckling</h1><div class="card"><h2>Fraser du har övat</h2><div id="profileCount">0 av 66</div><p class="muted">Dina markeringar sparas på den här enheten i webbläsaren.</p><button class="ghost" onclick="resetProgress()">Nollställ övningar</button></div><div class="card"><p>Gränssnittsspråk: svenska<br>Studiespråk: arabiska<br>Arabisk skrift: används inte i undervisningen</p></div></section>
 </main>
 <nav><button class="active" data-tab="home" onclick="showTab('home')">⌂<br>Hem</button><button data-tab="learn" onclick="showTab('learn')">✦<br>Lär dig</button><button data-tab="translate" onclick="showTab('translate')">⇄<br>Översätt</button><button data-tab="pronounce" onclick="showTab('pronounce')">◖))<br>Uttal</button><button data-tab="profile" onclick="showTab('profile')">○<br>Profil</button></nav>
 <script>
@@ -83,13 +83,23 @@ const lessons=[
 ["Sabah an-noor","God morgon (svar)","Traditionellt svar på Sabah il-khair."],
 ["Ma'a as-salama","Hej då / gå i frid","Vanlig fras när man skiljs åt."]]},
 {title:"Småprat i vardagen",name:"Vardag",items:[
-["Shaku maku?","Vad händer? / Hur är läget?","Mycket vardagligt uttryck i Irak och delar av regionen; användning varierar."],
-["Mafi mushkila","Inga problem","Används för att lugna eller svara att något går bra."],
-["Yalla","Kom igen / Nu går vi","Ett vanligt uttryck för att sätta fart."],
-["Wain?","Var?","Används när du frågar var något eller någon är."],
-["Hassa","Nu / just nu","Tidsord som hörs i vardagligt tal."],
-["Abi ...","Jag vill ha ...","Vanlig Gulf-form. Lägg till det du önskar."],
-["Shukran","Tack","Begripligt och vanligt i många arabisktalande områden."]]},
+["Shakhbarak?","Vad är nytt? / Hur är läget? (till en man)","Vanlig följdfråga i Kuwait. Till en kvinna hörs ofta shakhbarich."],
+["Zain, alhamdulillah","Bra, tack och lov","Ett naturligt svar när någon frågar hur du mår."],
+["Shinu?","Vad?","Vardagligt kuwaitiskt ord för vad."],
+["Shinu tabi?","Vad vill du ha? (till en man)","En vardaglig fråga. Formen riktas här till en man; stavning med latinska bokstäver varierar."],
+["Wain?","Var?","Används när du frågar var någon eller något finns."],
+["Wain rayeh?","Vart ska du? (till en man)","Rayeh är en vanlig maskulin form av 'på väg/går'."],
+["Wain rayha?","Vart ska du? (till en kvinna)","Rayha är motsvarande feminin form."],
+["Alheen","Nu / just nu","Ett vanligt tidsord i kuwaitisk och annan gulf-arabiska."],
+["Abi ...","Jag vill ha ...","Vanlig gulf-form. Lägg till det du önskar."],
+["Ma abi","Jag vill inte ha","Ma negerar abi i detta uttryck."],
+["Muu mushkila","Det är inget problem","Kuwaitisk vardagsform som ofta skrivs mu mushkila."],
+["Wayid zain","Jättebra / väldigt bra","Wayid betyder mycket eller väldigt i flera gulfvarianter."],
+["Yalla","Kom igen / Nu går vi","Mycket vanligt uppmaningsord i vardagligt tal."],
+["Inshallah","Om Gud vill","Används ofta om något man hoppas eller planerar ska ske."],
+["Khalas","Klart / det räcker / färdigt","Betydelsen beror på situation och tonfall."],
+["La7tha","En sekund / vänta lite","7 återger ett djupt h-liknande ljud. Uttalet varierar."],
+["Mashkoor","Tack (till en man)","Ett vanligt tackuttryck i Kuwait. Till en kvinna: mashkoora."]]},
 {title:"På café och i butik",name:"På café",items:[
 ["Abi may","Jag vill ha vatten","Abi = jag vill ha; may = vatten i många Gulf-varianter."],
 ["Kam?","Hur mycket?","Fråga om pris eller antal."],
@@ -135,6 +145,52 @@ let lessonIndex=0,done=JSON.parse(localStorage.getItem("lingoraDone")||"[]"),qi=
 function allItems(){return lessons.flatMap((l,li)=>l.items.map((p,i)=>({p,key:li+"-"+i})))}
 function renderLessonExtras(){
  const el=document.getElementById("lessonExtras");
+ if(lessonIndex===1){
+ el.innerHTML=`
+ <div class="card">
+  <div class="eyebrow">Dialog 1 · En vanlig dag</div><h2>Fråga vad någon gör</h2>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Hala! Shakhbarak?</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Zain, alhamdulillah. W inta?</div>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Ana zain. Wain rayeh?</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Rayeh il-bait alheen.</div>
+  <div class="lesson-note">Ungefär: Hej! Hur är läget? – Bra, tack och lov. Och du? – Jag mår bra. Vart ska du? – Jag är på väg hem nu. W inta? betyder ”och du?” när du talar till en man; till en kvinna kan du säga w inti?</div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Dialog 2 · Planer och önskemål</div><h2>Bestäm vad ni ska göra</h2>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Shinu tabi tsawwi alheen?</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Abi arouh il-jam3iya.</div>
+  <div class="dialogue-line"><span class="speaker">Person A</span>Yalla, ana arouh ma3ak.</div>
+  <div class="dialogue-line"><span class="speaker">Person B</span>Tamam, inshallah.</div>
+  <div class="lesson-note">Ungefär: Vad vill du göra nu? – Jag vill gå till mataffären. – Kom, jag följer med dig. – Okej, om Gud vill. I den här textövningen är vissa ord återgivna förenklat med latinska bokstäver; uttrycket ”med dig” varierar efter vem man talar till.</div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Grammatik · Maskulin och feminin form</div><h2>Små skillnader gör stor skillnad</h2>
+  <div class="row"><strong>Wain rayeh?</strong><span class="muted">till en man</span></div>
+  <div class="row"><strong>Wain rayha?</strong><span class="muted">till en kvinna</span></div>
+  <div class="row"><strong>Shakhbarak?</strong><span class="muted">till en man</span></div>
+  <div class="row"><strong>Shakhbarich?</strong><span class="muted">till en kvinna</span></div>
+  <div class="lesson-note">Många particip och beskrivande former skiljer mellan maskulin och feminin. Rayeh används om en man och rayha om en kvinna. Stavningen med latinska bokstäver är en uttalshjälp, inte en enda fast standard.</div>
+  <p><strong>Ordföljd:</strong> Abi arouh il-bait = Jag vill gå hem. Abi (jag vill) + arouh (gå/åka) + il-bait (hem/till huset).</p>
+  <p><strong>Negation:</strong> Ma abi = Jag vill inte. Ma står före verb-/önskeformen i detta uttryck.</p>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Dialogförståelse · Textövning</div><h2>Förstod du samtalet?</h2>
+  <p class="muted">Läs dialogerna och svara. Riktiga ljudinspelningar är ännu inte inkopplade.</p>
+  <div class="comprehension-q"><strong>1. Vad betyder ”Alheen”?</strong>
+   <button onclick="checkComprehension(this,true,'Rätt! Alheen betyder nu eller just nu.')">Nu / just nu</button>
+   <button onclick="checkComprehension(this,false,'Inte riktigt. Alheen betyder nu eller just nu.')">Imorgon</button><div class="comprehension-feedback"></div>
+  </div>
+  <div class="comprehension-q"><strong>2. Vad betyder ”Abi arouh il-bait”?</strong>
+   <button onclick="checkComprehension(this,false,'Titta på orden: abi = jag vill, arouh = gå/åka, il-bait = hem.')">Jag är redan hemma</button>
+   <button onclick="checkComprehension(this,true,'Rätt! Jag vill gå/åka hem.')">Jag vill gå/åka hem</button><div class="comprehension-feedback"></div>
+  </div>
+  <div class="comprehension-q"><strong>3. Vad betyder ”Khalas” i rätt sammanhang?</strong>
+   <button onclick="checkComprehension(this,true,'Rätt! Det kan betyda klart, färdigt eller det räcker.')">Klart / färdigt / det räcker</button>
+   <button onclick="checkComprehension(this,false,'Inte riktigt. Khalas används ofta för klart, färdigt eller det räcker.')">Var är du?</button><div class="comprehension-feedback"></div>
+  </div>
+ </div>`;
+ return;
+ }
  if(lessonIndex!==0){el.innerHTML="";return;}
  el.innerHTML=`
  <div class="card">
