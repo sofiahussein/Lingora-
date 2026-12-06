@@ -43,7 +43,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 <section id="home" class="tab active">
 <div class="card hero"><div class="eyebrow">Välkommen till Lingora</div><h1>Arabiska, på ditt sätt.</h1><p>Lär dig prata naturligt med dialekter, vardagliga uttryck och tydliga svenska förklaringar. Vi börjar med kuwaitisk arabiska.</p><span class="pill">Bara tal och uttal</span><span class="pill">Svenska förklaringar</span><span class="pill">Alla dialektregioner</span><button class="primary" onclick="showTab('learn')">Fortsätt lära dig</button></div>
 <div class="card"><div class="row"><strong>Din utveckling</strong><strong id="percent">0 %</strong></div><div class="progress"><span id="bar"></span></div><div class="muted" id="learned">0 fraser övade</div></div>
-<div class="card"><div class="eyebrow">Dagens fokus</div><h2>Kuwaitisk arabiska</h2><p>Hälsa, vardag, familj, planer, mat och shopping på kuwaitisk arabiska.</p><button class="ghost" onclick="showTab('learn')">Öppna lektionen →</button></div>
+<div class="card"><div class="eyebrow">Dagens fokus</div><h2>Kuwaitisk arabiska</h2><p>Hälsa, vardag, familj, planer, mat, shopping, siffror, färger och veckodagar på kuwaitisk arabiska.</p><button class="ghost" onclick="showTab('learn')">Öppna lektionen →</button></div>
 </section>
 <section id="learn" class="tab">
 <div class="eyebrow">Lär dig</div><h1>Välj dialekt</h1><p class="muted">Du kan byta dialekt när du vill. Kuwaitiska är första kursen.</p>
@@ -61,6 +61,9 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 <button class="ghost" onclick="setLesson(8)">9. Känslor</button>
 <button class="ghost" onclick="setLesson(9)">10. Umgänge</button>
 <button class="ghost" onclick="setLesson(10)">11. Kärlek och romantik</button>
+<button class="ghost" onclick="setLesson(11)">12. Siffror</button>
+<button class="ghost" onclick="setLesson(12)">13. Färger</button>
+<button class="ghost" onclick="setLesson(13)">14. Veckodagar</button>
 </div>
 <div class="card"><div class="eyebrow" id="lessonEyebrow">Lektion 1 · Hälsningar</div><h2 id="lessonTitle">Kom igång på kuwaitiska</h2><p class="muted">Läs uttalet med latinska bokstäver. Markera fraserna när du har övat dem högt.</p><div id="phrases"></div></div>
 <div id="lessonExtras"></div>
