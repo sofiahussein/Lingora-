@@ -57,6 +57,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 <button class="ghost" onclick="setLesson(6)">7. Handla</button>
 <button class="ghost" onclick="setLesson(7)">8. Familj</button>
 <button class="ghost" onclick="setLesson(8)">9. Känslor</button>
+<button class="ghost" onclick="setLesson(9)">10. Umgänge</button>
 </div>
 <div class="card"><div class="eyebrow" id="lessonEyebrow">Lektion 1 · Hälsningar</div><h2 id="lessonTitle">Kom igång på kuwaitiska</h2><p class="muted">Läs uttalet med latinska bokstäver. Markera fraserna när du har övat dem högt.</p><div id="phrases"></div></div>
 <div id="lessonExtras"></div>
@@ -176,6 +177,25 @@ const lessons=[
 ["Wallah?","Verkligen? / Jag svär?","Betydelsen skiftar med tonfall och sammanhang."],
 ["Inshallah","Om Gud vill","Vanligt uttryck när man talar om planer eller framtiden."]]}
 
+,{title:"Träffa människor och umgås",name:"Umgänge",items:[
+["TfaDDal","Varsågod / stig in (till en man)","Vänligt välkomnande när någon kommer in. Till en kvinna används ofta tfaDDali. Translittereringen är förenklad."],
+["TfaDDali","Varsågod / stig in (till en kvinna)","Feminin tilltalsform av välkomnandet."],
+["Ahlan wa sahlan","Välkommen","Varm och artig välkomstfras som används i flera arabiska dialekter."],
+["Nawwart","Du lyser upp (välkommen)","Vänligt uttryck till en gäst; ordval och uttal varierar."],
+["Tisharrafna","Trevligt att träffas","Artig fras när man träffar någon."],
+["Shlonak?","Hur mår du? (till en man)","Vardaglig fråga. Till en kvinna: shlonich?"],
+["Shlonich?","Hur mår du? (till en kvinna)","Feminin tilltalsform i vanlig kuwaitisk translitterering."],
+["Tabeena تي?","Vill du ha te? (till en kvinna)","Erbjudande till en kvinna. Till en man: tabee تي? Stavningen här är förenklad; kontrollera med modersmålstalare."],
+["Tabeen gahwa?","Vill du ha kaffe? (till en kvinna)","En vardaglig fråga till en kvinna. Till en man används ofta tabe? / tabi? beroende på talare."],
+["La, mashkoora","Nej tack (till en kvinna)","Mashkoora är feminin form av tackuttrycket mashkoor."],
+["Ey, law sama7ti","Ja, tack / var snäll (till en kvinna)","Law sama7ti är en artig form riktad till en kvinna; till en man: law sama7t."],
+["Mata tiji?","När kommer du? (till en kvinna)","Fråga om när någon kommer. Till en man kan formen vara mata تيجي? / mata تي?; använd som igenkänningsövning och låt kontrollera exakt form."],
+["Ba3ad shway","Om en liten stund","Användbart när du säger att du kommer lite senare."],
+["Yalla, nshoofich","Vi ses (till en kvinna)","Vardagligt avsked; former varierar med mottagaren och talaren."],
+["Nshoofak ba3dain","Vi ses senare (till en man)","Avslappnad fras när man skiljs åt."],
+["Allah y7afthik","Må Gud bevara dig (till en kvinna)","Vänlig önskan. Till en man: Allah y7afthak."],
+["Allah y7afthak","Må Gud bevara dig (till en man)","Maskulin tilltalsform i den här translittereringen."]]}
+
 ];
 let lessonIndex=0,done=JSON.parse(localStorage.getItem("lingoraDone")||"[]"),qi=0,currentQuiz=[];
 function allItems(){return lessons.flatMap((l,li)=>l.items.map((p,i)=>({p,key:li+"-"+i})))}
@@ -244,6 +264,32 @@ function renderLessonExtras(){
    <button onclick="checkComprehension(this,true,'Rätt! Ana bil-bait betyder jag är hemma.')">Ana bil-bait</button>
    <button onclick="checkComprehension(this,false,'Inte riktigt. Ana barra betyder jag är ute.')">Ana barra</button><div class="comprehension-feedback"></div>
   </div>
+ </div>`;
+ return;
+ }
+ if(lessonIndex===9){
+ el.innerHTML=`
+ <div class="card"><div class="eyebrow">Dialog 1 · Gäster kommer hem</div><h2>Välkomna någon</h2>
+ <div class="dialogue-line"><span class="speaker">Värd</span>Ahlan wa sahlan! TfaDDali.</div>
+ <div class="dialogue-line"><span class="speaker">Gäst</span>Allah ysalimich. Nawwarti.</div>
+ <div class="dialogue-line"><span class="speaker">Värd</span>Tabeen gahwa?</div>
+ <div class="dialogue-line"><span class="speaker">Gäst</span>Ey, law sama7ti. Mashkoora.</div>
+ <div class="lesson-note">Ungefär: Välkommen! Stig in. – Tack, du är så snäll. – Vill du ha kaffe? – Ja tack. Tack så mycket. Dialogen är en pedagogisk övning och innehåller artiga uttryck. Exakta former och naturlighet bör kontrolleras av en kuwaitisk modersmålstalare.</div></div>
+ <div class="card"><div class="eyebrow">Dialog 2 · Planera ett besök</div><h2>Fråga när ni ska ses</h2>
+ <div class="dialogue-line"><span class="speaker">Person A</span>Mata tiji?</div>
+ <div class="dialogue-line"><span class="speaker">Person B</span>Ba3ad shway, inshallah.</div>
+ <div class="dialogue-line"><span class="speaker">Person A</span>Tamam, nshoofich ba3dain.</div>
+ <div class="dialogue-line"><span class="speaker">Person B</span>Yalla, ma3 as-salama.</div>
+ <div class="lesson-note">Ungefär: När kommer du? – Om en liten stund, om Gud vill. – Okej, vi ses senare. – Hej då. Den här dialogen är avsiktligt kort och fungerar som lästräning; låt en modersmålstalare kontrollera ordformerna.</div></div>
+ <div class="card"><div class="eyebrow">Grammatik · Tilltal</div><h2>Prata till en man eller kvinna</h2>
+ <p><strong>Shlonak?</strong> = Hur mår du? (man)</p><p><strong>Shlonich?</strong> = Hur mår du? (kvinna)</p>
+ <p><strong>Law sama7t</strong> = Var snäll / tack (man)</p><p><strong>Law sama7ti</strong> = Var snäll / tack (kvinna)</p>
+ <p><strong>TfaDDal</strong> = Varsågod / stig in (man)</p><p><strong>TfaDDali</strong> = Varsågod / stig in (kvinna)</p>
+ <div class="lesson-note">I kuwaitiskt tal kan slutljud och stavning återges på flera sätt med latinska bokstäver. Se formerna som en praktisk uttalshjälp, inte en officiell stavningsstandard.</div></div>
+ <div class="card"><div class="eyebrow">Dialogförståelse · Textövning</div><h2>Förstod du samtalet?</h2>
+ <div class="comprehension-q"><strong>1. Vad betyder ”Ahlan wa sahlan”?</strong><button onclick="checkComprehension(this,true,'Rätt! Det betyder välkommen.')">Välkommen</button><button onclick="checkComprehension(this,false,'Det betyder välkommen.')">Hej då</button><div class="comprehension-feedback"></div></div>
+ <div class="comprehension-q"><strong>2. Vad betyder ”Ba3ad shway”?</strong><button onclick="checkComprehension(this,false,'Det betyder om en liten stund.')">Igår</button><button onclick="checkComprehension(this,true,'Rätt! Om en liten stund.')">Om en liten stund</button><div class="comprehension-feedback"></div></div>
+ <div class="comprehension-q"><strong>3. Vad betyder ”Tisharrafna”?</strong><button onclick="checkComprehension(this,true,'Rätt! Trevligt att träffas.')">Trevligt att träffas</button><button onclick="checkComprehension(this,false,'Det betyder trevligt att träffas.')">Jag är hungrig</button><div class="comprehension-feedback"></div></div>
  </div>`;
  return;
  }
