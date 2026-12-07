@@ -35,6 +35,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 .comprehension-feedback{color:var(--gold);font-size:13px;min-height:20px}
 .translate-result-main{font:24px Georgia,serif;color:var(--gold);line-height:1.35;margin:8px 0}.translate-meta{font-size:12px;color:var(--muted);margin-bottom:8px}.quickphrase{display:block;width:100%;text-align:left;margin:7px 0;background:#493456}.translate-actions{display:flex;gap:8px;flex-wrap:wrap}.translate-actions button{flex:1}
 .pron-guide{margin-top:10px;padding:11px 12px;background:#2b1c37;border:1px solid #594866;border-radius:12px}.pron-guide summary{color:var(--gold);font-weight:700;cursor:pointer}.pron-guide p{font-size:13px;margin:8px 0;color:var(--muted)}.pron-chunks{font-size:18px;letter-spacing:.4px;color:var(--cream);line-height:1.6;margin:8px 0}.pron-sounds{font-size:12px;color:var(--muted);line-height:1.55}
+.practice-choice{display:block;width:100%;text-align:left;margin:8px 0;background:#493456}.practice-choice.correct{border-color:#9acb9a;background:#294332}.practice-choice.wrong{border-color:#d58b8b;background:#4a292f}.practice-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -68,6 +69,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 <div class="card"><div class="eyebrow" id="lessonEyebrow">Lektion 1 · Hälsningar</div><h2 id="lessonTitle">Kom igång på kuwaitiska</h2><p class="muted">Läs uttalet med latinska bokstäver. Markera fraserna när du har övat dem högt.</p><div id="phrases"></div></div>
 <div id="lessonExtras"></div>
 <div class="card"><div class="eyebrow">Öva förståelse</div><h2>Vad betyder frasen?</h2><div class="phrase" id="quizPhrase">Shlonak?</div><div id="options"></div><div class="feedback" id="feedback"></div><button class="ghost" onclick="nextQuiz()">Nästa fråga</button></div>
+<div class="card" id="practiceCard"><div class="eyebrow">Interaktiv träning · Kuwaitisk arabiska</div><h2>Träna och testa dig själv</h2><p class="muted">Välj vad du vill träna på. Frågorna hämtas från den lektion du har öppnat.</p><div class="row" style="gap:7px;flex-wrap:wrap"><button class="ghost" onclick="startPractice('meaning')">Vad betyder det?</button><button class="ghost" onclick="startPractice('phrase')">Hitta frasen</button><button class="ghost" onclick="startPractice('mixed')">Blandat test</button></div><div class="practice-meta"><span id="practiceModeLabel">Blandat test</span><strong id="practiceScore">0 poäng totalt</strong></div><div class="lesson-note" id="practicePrompt">Tryck på ett övningsläge för att börja.</div><div id="practiceOptions"></div><div class="feedback" id="practiceFeedback" aria-live="polite"></div><button class="primary" id="practiceNext" onclick="nextPractice()" disabled>Nästa fråga</button></div>
 </div><div id="coming" class="card" style="display:none"><h2>Kursen byggs ut</h2><p>Dialekten finns i Lingoras dialektbibliotek. Lektionerna kvalitetssäkras och läggs till stegvis. Kuwaitiska är den första kompletta kursen.</p></div>
 </section>
 <section id="translate" class="tab">
@@ -108,7 +110,7 @@ nav button{background:transparent;border:0;color:var(--muted);font-size:12px;pad
 </div>
 <div class="card"><h2>Så tränar du</h2><ol><li>Läs frasen och uttalstipset.</li><li>Spela in dig själv när du säger frasen två gånger.</li><li>Lyssna och jämför med stavningen och tipset.</li><li>Försök igen lite långsammare och sedan i normal samtalstakt.</li></ol></div>
 </section>
-<section id="profile" class="tab"><div class="eyebrow">Din profil</div><h1>Min utveckling</h1><div class="card"><h2>Fraser du har övat</h2><div id="profileCount">0 fraser</div><p class="muted">Dina markeringar sparas på den här enheten i webbläsaren.</p><button class="ghost" onclick="resetProgress()">Nollställ övningar</button></div><div class="card"><p>Gränssnittsspråk: svenska<br>Studiespråk: arabiska<br>Arabisk skrift: används inte i undervisningen</p></div></section>
+<section id="profile" class="tab"><div class="eyebrow">Din profil</div><h1>Min utveckling</h1><div class="card"><h2>Fraser du har övat</h2><div id="profileCount">0 fraser</div><p class="muted">Dina markeringar sparas på den här enheten i webbläsaren.</p><button class="ghost" onclick="resetProgress()">Nollställ övningar</button></div><div class="card"><h2>Dina övningspoäng</h2><div id="profilePracticeScore">0 poäng</div><p class="muted">Poängen sparas på den här enheten och finns kvar när du kommer tillbaka.</p></div><div class="card"><p>Gränssnittsspråk: svenska<br>Studiespråk: arabiska<br>Arabisk skrift: används inte i undervisningen</p></div></section>
 </main>
 <nav><button class="active" data-tab="home" onclick="showTab('home')">⌂<br>Hem</button><button data-tab="learn" onclick="showTab('learn')">✦<br>Lär dig</button><button data-tab="translate" onclick="showTab('translate')">⇄<br>Översätt</button><button data-tab="pronounce" onclick="showTab('pronounce')">◖))<br>Uttal</button><button data-tab="profile" onclick="showTab('profile')">○<br>Profil</button></nav>
 <script>
@@ -575,7 +577,7 @@ function render(){
  document.getElementById("lessonEyebrow").textContent="Lektion "+(lessonIndex+1)+" · "+l.name;
  document.getElementById("lessonTitle").textContent=l.title;
  document.getElementById("phrases").innerHTML=l.items.map((p,i)=>{let key=lessonIndex+"-"+i,checked=done.includes(key);return `<div class="card" style="margin:9px 0;padding:13px"><div class="row"><div><div class="phrase">${p[0]}</div><div class="translation">${p[1]}</div><div class="small">${p[2]}</div>${pronunciationGuide(p[0])}</div><button class="${checked?"ghost":"primary"}" style="width:auto;margin:0" onclick="toggleDone('${key}')">${checked?"Övad ✓":"Öva"}</button></div></div>`}).join("");
- renderLessonExtras();updateProgress();quiz();
+ renderLessonExtras();updateProgress();updatePracticeScore();quiz();
 }
 function toggleDone(key){done=done.includes(key)?done.filter(x=>x!==key):[...done,key];localStorage.setItem("lingoraDone",JSON.stringify(done));render()}
 function updateProgress(){let total=allItems().length,n=done.length,p=Math.round(n/total*100);document.getElementById("percent").textContent=p+" %";document.getElementById("bar").style.width=p+"%";document.getElementById("learned").textContent=n+" av "+total+" fraser övade";document.getElementById("profileCount").textContent=n+" av "+total}
@@ -584,6 +586,12 @@ function changeDialect(){let k=document.getElementById("dialect").value==="Kuwai
 function quiz(){let items=lessons[lessonIndex].items;qi=(qi+1)%items.length;let correct=items[qi];currentQuiz=items.map(x=>x[1]).filter(x=>x!==correct[1]).sort(()=>Math.random()-.5).slice(0,2);let choices=[correct[1],...currentQuiz].sort(()=>Math.random()-.5);document.getElementById("quizPhrase").textContent=correct[0];document.getElementById("options").innerHTML=choices.map(x=>`<button class="option" onclick="answer(this,${x===correct[1]})">${x}</button>`).join("");document.getElementById("feedback").textContent="";window.quizCorrect=correct[1]}
 function answer(btn,ok){document.querySelectorAll("#options button").forEach(b=>b.disabled=true);document.getElementById("feedback").textContent=ok?"Rätt! Bra jobbat.":"Inte riktigt. Rätt svar är: "+window.quizCorrect}
 function nextQuiz(){quiz()}
+let practicePoints=Number(localStorage.getItem("lingoraPracticePoints")||0),practiceMode="mixed",practiceCurrent=null,practiceLocked=true;
+function updatePracticeScore(){const t=practicePoints+" poäng totalt";const a=document.getElementById("practiceScore");if(a)a.textContent=t;const b=document.getElementById("profilePracticeScore");if(b)b.textContent=t;}
+function startPractice(mode){practiceMode=mode;document.getElementById("practiceModeLabel").textContent=mode==="meaning"?"Vad betyder det?":mode==="phrase"?"Hitta frasen":"Blandat test";makePracticeQuestion();}
+function makePracticeQuestion(){const items=lessons[lessonIndex].items;if(items.length<3)return;let mode=practiceMode==="mixed"?(Math.random()<.5?"meaning":"phrase"):practiceMode;const correctIndex=Math.floor(Math.random()*items.length),correct=items[correctIndex];let distractors=items.map((x,i)=>({x,i})).filter(o=>o.i!==correctIndex).sort(()=>Math.random()-.5).slice(0,3);let choices=[{value:mode==="meaning"?correct[1]:correct[0],correct:true},...distractors.map(o=>({value:mode==="meaning"?o.x[1]:o.x[0],correct:false}))].sort(()=>Math.random()-.5);practiceCurrent={correct:choices.findIndex(x=>x.correct),mode,correctText:mode==="meaning"?correct[1]:correct[0]};practiceLocked=false;document.getElementById("practicePrompt").textContent=mode==="meaning"?"Vad betyder: "+correct[0]:"Vilken kuwaitisk fras betyder: "+correct[1];document.getElementById("practiceOptions").innerHTML=choices.map((x,i)=>`<button class="practice-choice" onclick="answerPractice(this,${i})">${escapeHTML(x.value)}</button>`).join("");document.getElementById("practiceFeedback").textContent="";document.getElementById("practiceNext").disabled=true;updatePracticeScore();}
+function answerPractice(btn,index){if(practiceLocked||!practiceCurrent)return;practiceLocked=true;const buttons=[...document.querySelectorAll("#practiceOptions button")];buttons.forEach((b,i)=>{b.disabled=true;if(i===practiceCurrent.correct)b.classList.add("correct")});if(index===practiceCurrent.correct){practicePoints++;localStorage.setItem("lingoraPracticePoints",String(practicePoints));document.getElementById("practiceFeedback").textContent="Rätt! Du får 1 poäng. Snyggt jobbat!";}else{btn.classList.add("wrong");document.getElementById("practiceFeedback").textContent="Inte riktigt. Rätt svar är: "+practiceCurrent.correctText;}document.getElementById("practiceNext").disabled=false;updatePracticeScore();}
+function nextPractice(){makePracticeQuestion();}
 function resetProgress(){if(confirm("Vill du nollställa dina övningar?")){done=[];localStorage.setItem("lingoraDone","[]");render()}}
 function showTab(id){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));window.scrollTo(0,0)}
 
@@ -942,6 +950,6 @@ function quickTranslate(i){document.getElementById("translateDirection").value="
 renderQuickPhrases();
 renderTranslationStats();
 render();
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=13").catch(() => {})); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js?v=17").catch(() => {})); }
 </script>
 </body></html>
